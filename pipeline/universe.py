@@ -104,29 +104,43 @@ def parse_nse_equity(text: str) -> list[dict]:
 
 
 def parse_amfi(text: str) -> list[dict]:
-    """AMFI NAVAll.txt is semicolon-separated: code;isin;isin;name;nav;date.
-    Section headers and blank lines have fewer fields and are skipped."""
+    """AMFI NAVAll.txt is semicolon-separated with a header row. Columns are found by
+    name, because AMFI has added columns over time (e.g. Plan and Option).
+    Section headers and blank lines are skipped."""
+    lines = text.splitlines()
+    header_at = next((i for i, line in enumerate(lines) if line.lower().startswith("scheme code;")), None)
+    if header_at is None:
+        return []
+    columns = [c.strip().lower() for c in lines[header_at].split(";")]
+    try:
+        i_code = columns.index("scheme code")
+        i_name = columns.index("scheme name")
+        i_nav = next(i for i, c in enumerate(columns) if c.startswith("net asset value"))
+        i_date = next(i for i, c in enumerate(columns) if c.startswith("date"))
+    except (ValueError, StopIteration):
+        return []
+    needed = max(i_code, i_name, i_nav, i_date) + 1
     rows = []
-    for line in text.splitlines():
+    for line in lines[header_at + 1:]:
         parts = line.split(";")
-        if len(parts) < 6:
-            continue
-        code = parts[0].strip()
+        if len(parts) < needed:
+            continue  # section headers and blank lines
+        code = parts[i_code].strip()
         if not code.isdigit():
             continue
         try:
-            nav = float(parts[4].strip())
+            nav = float(parts[i_nav].strip())
         except ValueError:
             continue  # "N.A." and similar
         rows.append({
             "symbol": code,
-            "name": parts[3].strip(),
+            "name": parts[i_name].strip(),
             "yahoo": None,
             "market": "IN",
             "type": "mutual_fund",
             "currency": "INR",
             "nav": nav,
-            "nav_date": parts[5].strip(),
+            "nav_date": parts[i_date].strip(),
         })
     return rows
 

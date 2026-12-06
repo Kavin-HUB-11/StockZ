@@ -218,3 +218,26 @@ def test_special_share_classes_are_skipped():
     finally:
         universe._get = original_get
     assert "BAC$M" not in seen and "IBM" in seen
+
+
+AMFI_NEW = """Scheme Code;ISIN Div Payout/ ISIN Growth;ISIN Div Reinvestment;Scheme Name;Plan;Option;Net Asset Value;Date
+Open Ended Schemes ( Equity Scheme - Flexi Cap Fund )
+
+122639;INF769K01010;-;Parag Parikh Flexi Cap Fund - Direct Plan - Growth;Direct;Growth;85.4321;05-Dec-2026
+122640;-;-;Parag Parikh Flexi Cap Fund - Regular Plan - Growth;Regular;Growth;N.A.;05-Dec-2026
+"""
+
+
+def test_parse_amfi_new_format_with_plan_and_option_columns():
+    rows = universe.parse_amfi(AMFI_NEW)
+    assert len(rows) == 1
+    fund = rows[0]
+    assert fund["symbol"] == "122639"
+    assert fund["name"] == "Parag Parikh Flexi Cap Fund - Direct Plan - Growth"
+    assert fund["nav"] == 85.4321
+    assert fund["nav_date"] == "05-Dec-2026"
+
+
+def test_parse_amfi_old_format_still_works():
+    rows = universe.parse_amfi(AMFI)
+    assert [r["symbol"] for r in rows] == ["119551"]
