@@ -1,0 +1,91 @@
+{
+ "updated_at": "2026-12-06T11:16:30+00:00",
+ "items": [
+  {
+   "id": "AAPL",
+   "name": "Apple",
+   "market": "US",
+   "type": "stock",
+   "role": "holding",
+   "currency": "USD",
+   "last_date": "2026-12-04",
+   "last_price": 345.87,
+   "day_change": -0.0028,
+   "return_1m": -0.00966275135662209,
+   "return_ytd": 0.2766679722319003,
+   "stale": false
+  },
+  {
+   "id": "MSFT",
+   "name": "Microsoft",
+   "market": "US",
+   "type": "stock",
+   "role": "holding",
+   "currency": "USD",
+   "last_date": "2026-12-04",
+   "last_price": 450.0,
+   "day_change": -0.0366,
+   "return_1m": -0.1887921995187415,
+   "return_ytd": -0.06180538964350368,
+   "stale": false
+  },
+  {
+   "id": "SPY",
+   "name": "S&P 500 ETF (benchmark)",
+   "market": "US",
+   "type": "etf",
+   "role": "benchmark",
+   "currency": "USD",
+   "last_date": "2026-12-04",
+   "last_price": 728.08,
+   "day_change": -0.015,
+   "return_1m": -0.05050792320400144,
+   "return_ytd": 0.07603066140789627,
+   "stale": false
+  },
+  {
+   "id": "RELIANCE",
+   "name": "Reliance Industries",
+   "market": "IN",
+   "type": "stock",
+   "role": "holding",
+   "currency": "INR",
+   "last_date": "2026-12-04",
+   "last_price": 1341.6,
+   "day_change": 0.0044,
+   "return_1m": 0.02576645809527567,
+   "return_ytd": -0.14174546738083837,
+   "stale": false
+  },
+  {
+   "id": "TCS",
+   "name": "Tata Consultancy Services",
+   "market": "IN",
+   "type": "stock",
+   "role": "holding",
+   "currency": "INR",
+   "last_date": "2026-12-04",
+   "last_price": 2546.0,
+   "day_change": 0.0184,
+   "return_1m": 0.018766716222265112,
+   "return_ytd": -0.17164159661222234,
+   "stale": false
+  },
+  {
+   "id": "NIFTY50",
+   "name": "Nifty 50 (benchmark)",
+   "market": "IN",
+   "type": "index",
+   "role": "benchmark",
+   "currency": "INR",
+   "last_date": "2026-12-04",
+   "last_price": 25698.9004,
+   "day_change": 0.002,
+   "return_1m": 0.07929371745335034,
+   "return_ytd": -0.016483192440326144,
+   "stale": false
+  }
+ ],
+ "errors": {},
+ "disclaimer": "Educational only. Not investment advice. Prices may be delayed or incomplete."
+}
