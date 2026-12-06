@@ -7,7 +7,7 @@
  "role": "benchmark",
  "currency": "INR",
  "benchmark": "NIFTY50",
- "updated_at": "2026-12-06T12:16:02+00:00",
+ "updated_at": "2026-12-06T12:41:30+00:00",
  "last_date": "2026-12-04",
  "last_price": 25698.9004,
  "day_change": 0.002,
@@ -17,7 +17,7 @@
   "return_3m": 0.0683036754550983,
   "return_1y": -0.007181835865611941,
   "return_ytd": -0.016483192440326144,
-  "volatility_1y": 0.14720516329490857,
+  "volatility_1y": 0.14720516329490835,
   "max_drawdown": -0.1556010444341479,
   "current_drawdown": -0.023915117693200538,
   "recovery_gain_needed": 0.02450106351066661,
@@ -58,7 +58,7 @@
     "flat_error": 0.030492956964626814,
     "trend_error": 0.037957972957102674,
     "trend_beats_flat": false,
-    "avg_band_width": 0.09136984991228307
+    "avg_band_width": 0.09136984991228295
    },
    "3M": {
     "windows": 63,
@@ -68,7 +68,7 @@
     "flat_error": 0.04101731791940611,
     "trend_error": 0.072872431109927,
     "trend_beats_flat": false,
-    "avg_band_width": 0.16147037827721658
+    "avg_band_width": 0.1614703782772164
    }
   }
  },
