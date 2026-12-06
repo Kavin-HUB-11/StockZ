@@ -35,6 +35,14 @@ const TERMS = [
   ["Past performance", "What happened before. It does not tell you what will happen next, which is why this app never predicts prices."],
 ];
 
+// Words most useful for each kind of listing, shown on the Learn page for saved items.
+const TERMS_BY_TYPE = {
+  stock: ["Stock", "Return", "Volatility", "Biggest fall (drawdown)", "Diversification", "Risk"],
+  etf: ["ETF", "Index", "Benchmark", "Diversification", "Return", "Risk"],
+  index: ["Index", "Benchmark", "Return", "Volatility", "Moves with the market (correlation)"],
+  mutual_fund: ["Mutual fund", "NAV", "Diversification", "Time horizon", "Risk", "Return"],
+};
+
 const state = {
   index: null,
   universe: null,
@@ -42,6 +50,7 @@ const state = {
   items: new Map(),
   trackedBySymbol: new Map(),
   token: 0,
+  wishes: [],
   view: "markets",
   detailFrom: "markets",
   query: "",
@@ -229,6 +238,84 @@ function trackedIdFor(row) {
   return state.trackedBySymbol.get(row.y || row.s) || null;
 }
 
+/* ---------- wishlist (saved on this device only) ---------- */
+
+const WISH_STORAGE_KEY = "tt-wishlist-v1";
+
+function loadWishlist() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(WISH_STORAGE_KEY) || "[]");
+    return Array.isArray(parsed) ? parsed.filter((w) => w && typeof w.k === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveWishlist() {
+  try {
+    localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify(state.wishes));
+  } catch {
+    // Storage is blocked: the list still works for this visit.
+  }
+}
+
+// An entry is {k, n, m, t}: k is the Yahoo symbol (stocks) or AMFI code (funds), matching across views.
+function entryForRow(u) {
+  return { k: u.y || u.s, n: u.n, m: u.m, t: u.t };
+}
+
+function entryForItem(item) {
+  return { k: item.symbol || item.id, n: item.name, m: item.market, t: item.type };
+}
+
+function isWished(k) {
+  return state.wishes.some((w) => w.k === k);
+}
+
+function toggleWish(entry) {
+  if (isWished(entry.k)) {
+    state.wishes = state.wishes.filter((w) => w.k !== entry.k);
+  } else {
+    state.wishes = [...state.wishes, { k: entry.k, n: entry.n, m: entry.m, t: entry.t }];
+  }
+  saveWishlist();
+}
+
+function starButton(entry) {
+  const btn = h("button", { type: "button", class: "star" });
+  const paint = () => {
+    const on = isWished(entry.k);
+    btn.className = "star" + (on ? " on" : "");
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.setAttribute("aria-label", (on ? "Remove " : "Save ") + entry.n + (on ? " from wishlist" : " to wishlist"));
+    btn.setAttribute("title", on ? "In your wishlist" : "Save to wishlist");
+    btn.textContent = on ? "★" : "☆";
+  };
+  btn.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    toggleWish(entry);
+    paint();
+  });
+  paint();
+  return btn;
+}
+
+function wishButton(entry) {
+  const btn = h("button", { type: "button", class: "wish-btn" });
+  const paint = () => {
+    const on = isWished(entry.k);
+    btn.className = "wish-btn" + (on ? " on" : "");
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.textContent = on ? "★ In your wishlist (tap to remove)" : "☆ Save to wishlist";
+  };
+  btn.addEventListener("click", () => {
+    toggleWish(entry);
+    paint();
+  });
+  paint();
+  return btn;
+}
+
 /* ---------- charts ---------- */
 
 function sparkline(rows, height = 56) {
@@ -346,7 +433,7 @@ function areaChart(rows, currency) {
 function universeRow(u) {
   const isFund = kindOf(u) === "mutual_fund";
   const inWatchlist = trackedIdFor(u) !== null;
-  return h("button", { type: "button", class: "row", onclick: () => openUniverse(u) },
+  const main = h("button", { type: "button", class: "row", onclick: () => openUniverse(u) },
     avatar(initials(u.n, u.s), u.s),
     h("div", { class: "row-main" },
       h("div", { class: "row-top" },
@@ -359,6 +446,7 @@ function universeRow(u) {
       isFund
         ? h("span", { class: "pill flat", title: "Price per unit, updated once a day" }, u.dt ? "Price on " + dateWords(u.dt) : "Price per unit")
         : pill(u.d, "Today " + changeText(u.d))));
+  return h("div", { class: "rowline" }, main, starButton(entryForRow(u)));
 }
 
 // Very cheap or thinly traded stocks, and moves over 50%, are often noise or data errors.
@@ -660,6 +748,7 @@ function renderDetail(item) {
 
   root.append(
     backButton(state.detailFrom),
+    wishButton(entryForItem(item)),
     h("section", { class: "card hero" },
       h("div", { class: "hero-top" },
         avatar(initials(item.name, sym), sym),
@@ -711,6 +800,7 @@ function renderUntracked(u) {
   const isFund = kindOf(u) === "mutual_fund";
   root.append(
     backButton(state.detailFrom),
+    wishButton(entryForRow(u)),
     h("section", { class: "card hero" },
       h("div", { class: "hero-top" },
         avatar(initials(u.n, u.s), u.s),
@@ -747,27 +837,68 @@ function pageHead(title, sub) {
   return [h("h1", { class: "h-title" }, title), h("p", { class: "h-sub" }, sub)];
 }
 
+function wishRowFor(entry) {
+  if (!state.universe) return null;
+  return state.universe.rows.find((r) => (r.y || r.s) === entry.k) || null;
+}
+
+function wishCard(entry) {
+  const row = wishRowFor(entry);
+  const charted = state.trackedBySymbol.has(entry.k);
+  const isFund = entry.t === "mutual_fund";
+  const openIt = () => {
+    if (charted) openDetail(state.trackedBySymbol.get(entry.k), "watch");
+    else if (row) openUniverse(row);
+  };
+  const tagText = entry.t === "etf" ? "ETF" : isFund ? "Fund" : entry.t === "index" ? "Index" : entry.m === "IN" ? "India" : "US";
+  return h("div", { class: "card wishcard" },
+    h("button", { type: "button", class: "wish-open", onclick: openIt },
+      h("div", { class: "row-top" },
+        h("span", { class: "sym" }, row ? row.s : entry.k),
+        h("span", { class: "tag" }, tagText),
+        charted ? h("span", { class: "tag track" }, "Charted") : null),
+      h("div", { class: "name" }, entry.n),
+      h("div", { class: "wish-stats" },
+        h("span", { class: "num price" }, row ? money(row.p, row.c, isFund ? 4 : 2) : "No data yet"),
+        row && !isFund ? pill(row.d, "Today " + changeText(row.d)) : null,
+        row && !isFund ? pill(row.mo, "Month " + changeText(row.mo)) : null)),
+    h("button", {
+      type: "button",
+      class: "wish-remove",
+      "aria-label": `Remove ${entry.n} from wishlist`,
+      onclick: () => { toggleWish(entry); render(); },
+    }, "Remove"));
+}
+
 async function renderWatch(token) {
   const root = view();
-  root.replaceChildren(...pageHead("Watchlist", "The stocks and funds we follow closely. Each has a full chart, a likely range and plain lessons."), skeletons(3));
-  const loaded = await loadMany(holdings());
+  const intro = pageHead("Wishlist", "Stocks and funds you have saved. Saved on this device only.");
+  root.replaceChildren(...intro, skeletons(2));
+  const featured = await loadMany(holdings());
   if (token !== state.token) return;
-  const ready = loaded.filter((x) => x.item);
-  const content = [];
-  if (!ready.length) {
-    content.push(callout("Nothing to show yet", h("p", {}, "The watchlist is loaded from the latest update. Please check back later.")));
-  } else {
-    content.push(h("div", { class: "grid-2" }, ...ready.map(({ item }) => watchCard(item))));
-  }
   const bench = await loadMany(benchmarks());
   if (token !== state.token) return;
+
+  const content = [sectionHead("Your wishlist", state.wishes.length ? `${state.wishes.length} saved` : "")];
+  if (!state.wishes.length) {
+    content.push(callout("Your wishlist is empty",
+      h("p", {}, "In Search, tap ☆ next to any stock or fund to save it here. The Learn tab then shows lessons and key words for what you saved.")));
+  } else {
+    content.push(h("div", { class: "list" }, ...state.wishes.map((w) => wishCard(w))));
+  }
+
+  const ready = featured.filter((x) => x.item);
+  if (ready.length) {
+    content.push(sectionHead("Charted by the app", "full charts and lessons"),
+      h("div", { class: "grid-2" }, ...ready.map(({ item }) => watchCard(item))));
+  }
   const benchReady = bench.filter((x) => x.item);
   if (benchReady.length) {
     content.push(sectionHead("Market comparisons", "benchmarks"),
       h("p", { class: "faint small" }, "A benchmark is a market index. It shows how the wider market did, so you can compare."),
       h("div", { class: "grid-2" }, ...benchReady.map(({ item }) => watchCard(item))));
   }
-  root.replaceChildren(...pageHead("Watchlist", "The stocks and funds we follow closely. Each has a full chart, a likely range and plain lessons."), ...content);
+  root.replaceChildren(...intro, ...content);
 }
 
 function glossaryList(filter) {
@@ -780,27 +911,70 @@ function glossaryList(filter) {
   ]));
 }
 
-function renderLearnPage() {
+function wishLesson(entry, item) {
+  const row = wishRowFor(entry);
+  const parts = [h("section", { class: "card hero", style: "margin-top:14px" },
+    h("h2", {}, entry.n),
+    h("p", { class: "hero-type" }, typeWords(entry)))];
+  if (item) {
+    parts.push(...lessonCards(item.lessons));
+  } else if (row) {
+    parts.push(callout("What we know so far",
+      h("p", {}, `Over the last month it ${changeWords(row.mo)}. This year so far it ${changeWords(row.ytd)}.`),
+      h("p", {}, "Full charts and lessons are prepared only for the holdings the app follows closely. This one is saved, so its recent moves are shown here.")));
+  } else {
+    parts.push(callout("No price data yet", h("p", {}, "This saved item has no recent price data in the latest update.")));
+  }
+  const terms = (TERMS_BY_TYPE[entry.t] || [])
+    .map((name) => TERMS.find(([term]) => term === name))
+    .filter(Boolean);
+  if (terms.length) {
+    parts.push(h("section", { class: "card", style: "padding:14px 16px;margin-top:8px" },
+      h("h4", { style: "margin:0 0 4px" }, "Words to know for this"),
+      h("dl", { class: "glossary" }, ...terms.flatMap(([term, def]) => [h("dt", {}, term), h("dd", {}, def)]))));
+  }
+  return parts;
+}
+
+async function renderLearnPage(token) {
   const root = view();
+  const wished = state.wishes;
+  const charted = wished.filter((w) => state.trackedBySymbol.has(w.k));
+  const results = await Promise.allSettled(charted.map((w) => loadItem(state.trackedBySymbol.get(w.k))));
+  if (token !== state.token) return;
+  const chartedItems = new Map(charted.map((w, i) => [w.k, results[i].status === "fulfilled" ? results[i].value : null]));
+
+  const content = [];
+  if (!wished.length) {
+    content.push(callout("Your lessons will appear here",
+      h("p", {}, "Save a stock or fund from Search with the ☆ button. This page then shows lessons and key words for what you saved. Until then, here are the basic words.")));
+  } else {
+    content.push(sectionHead("For your wishlist", `${wished.length} saved`));
+    for (const w of wished) content.push(...wishLesson(w, chartedItems.get(w.k)));
+  }
+
+  content.push(sectionHead("Basic words", "all of them"));
+  content.push(h("div", { class: "search", style: "margin-top:4px" },
+    h("input", {
+      type: "search",
+      placeholder: "Search the words, e.g. NAV or volatility",
+      "aria-label": "Search definitions",
+      value: state.learnFilter,
+      oninput: (ev) => {
+        state.learnFilter = ev.target.value;
+        const old = document.getElementById("gloss");
+        if (old) old.replaceWith(glossaryList(state.learnFilter));
+      },
+    })));
+  content.push(h("div", { id: "gloss" }, glossaryList(state.learnFilter)));
+
   root.replaceChildren(
-    ...pageHead("Learn", "Plain definitions of the words you will see in this app."),
+    ...pageHead("Learn", "Plain explanations for what you save, and the words you will see in this app."),
     callout("Three things to remember",
       h("p", {}, "1. Past prices do not tell you what will happen next."),
       h("p", {}, "2. A bigger possible reward usually comes with bigger risk."),
       h("p", {}, "3. This app shows information only. It is not advice to buy, sell or hold anything. For decisions about your money, speak to a qualified adviser.")),
-    h("div", { class: "search", style: "margin-top:12px" },
-      h("input", {
-        type: "search",
-        placeholder: "Search the words, e.g. NAV or volatility",
-        "aria-label": "Search definitions",
-        value: state.learnFilter,
-        oninput: (ev) => {
-          state.learnFilter = ev.target.value;
-          const old = document.getElementById("gloss");
-          if (old) old.replaceWith(glossaryList(state.learnFilter));
-        },
-      })),
-    h("div", { id: "gloss" }, glossaryList(state.learnFilter)));
+    ...content);
 }
 
 async function renderOutlook(token) {
@@ -859,7 +1033,7 @@ function render() {
   }
   switch (state.view) {
     case "watch": renderWatch(token); break;
-    case "learn": renderLearnPage(); break;
+    case "learn": renderLearnPage(token); break;
     case "forecast": renderOutlook(token); break;
     case "detail": break;
     default: renderMarkets();
@@ -897,6 +1071,7 @@ function showFatal(err) {
 
 async function init() {
   setupDock();
+  state.wishes = loadWishlist();
   try {
     state.index = await getJSON("index.json");
     for (const item of state.index.items) {
