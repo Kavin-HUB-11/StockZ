@@ -1,6 +1,6 @@
 // Service worker: caches the app shell for offline opening; serves data network-first.
 // Bump SHELL_VERSION whenever any file in docs/ changes, so phones pick up the new version.
-const SHELL_VERSION = "v2";
+const SHELL_VERSION = "v3";
 const SHELL_CACHE = "trend-tracker-shell-" + SHELL_VERSION;
 const SHELL_FILES = ["./", "index.html", "app.js", "style.css", "manifest.webmanifest", "icon.svg"];
 

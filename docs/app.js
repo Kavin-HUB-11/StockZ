@@ -1,17 +1,39 @@
 "use strict";
 
 /* ============================================================
-   Trend Tracker — single-view app.
-   Views: markets (search + browse + movers), watch, learn, forecast, detail.
-   Renders with DOM APIs only (no innerHTML), so data is never parsed as markup.
+   Trend Tracker — a beginner-friendly view of real market data.
+   Every number is shown exactly as calculated. Each one gets a
+   plain-English explanation. Renders with DOM APIs only (no innerHTML).
    ============================================================ */
 
 const SVG_NS = "http://www.w3.org/2000/svg";
-const RANGES = [["1M", 21], ["3M", 63], ["1Y", 252], ["2Y", Infinity]];
-const SORTS = [["name", "A–Z"], ["d", "1D"], ["w", "1W"], ["mo", "1M"], ["ytd", "YTD"]];
-const MARKET_CHIPS = [["ALL", "All"], ["US", "US"], ["IN", "India"], ["FUNDS", "Funds"]];
+const RANGES = [["1 month", 21], ["3 months", 63], ["1 year", 252], ["2 years", Infinity]];
+const SORTS = [["name", "A–Z"], ["d", "Today"], ["w", "Week"], ["mo", "Month"], ["ytd", "This year"]];
+const MARKET_CHIPS = [["ALL", "Everything"], ["US", "US stocks"], ["IN", "India stocks"], ["FUNDS", "Mutual funds"]];
 const PALETTE = ["#7dd3fc", "#a78bfa", "#34d399", "#fbbf24", "#fb7185", "#f0abfc", "#67e8f9", "#bef264"];
 const PAGE = 60;
+
+/* Plain-English terms. Used by the Learn tab and by the "What's this?" notes. */
+const TERMS = [
+  ["Stock", "A small piece of ownership in one company. Its price moves as people's expectations of that company change."],
+  ["ETF", "Exchange-traded fund. A basket of many stocks or bonds that you can buy and sell on the stock exchange, just like a single stock."],
+  ["Mutual fund", "Money pooled from many investors and managed by professionals. In India you buy and sell units at the fund's NAV."],
+  ["NAV", "Net Asset Value. The price of one unit of a mutual fund, worked out once a day after the market closes. It is not updated during the day."],
+  ["Index", "A basket of companies that tracks part of the market, such as the Nifty 50 (India) or the S&P 500 (US). It shows the overall mood of that market."],
+  ["Benchmark", "A market index used as a yardstick. Comparing an investment with its benchmark shows whether it did better or worse than the market."],
+  ["Return", "How much the price changed, in percent. A price that goes from 100 to 110 has returned +10%."],
+  ["Volatility", "How much a price jumps up and down. Higher volatility means bigger swings in both directions. It is not the same as a loss."],
+  ["Biggest fall (drawdown)", "The largest drop from a previous high. A stock that falls 50% needs a 100% gain just to get back to where it was."],
+  ["Moving average", "The average of the last N closing prices, such as the 50-day or 200-day average. It smooths out daily noise so the overall direction is easier to see."],
+  ["Moves with the market (correlation)", "How closely an investment's moves follow its benchmark. 1 means they move together, 0 means they move unrelated, and negative numbers mean they move in opposite directions."],
+  ["Diversification", "Spreading money across different investments so that one bad investment matters less to your total."],
+  ["Likely range", "A band the price would often stay inside if its recent bumpiness continues. It is not a prediction of where the price will go."],
+  ["Backtest", "Checking how a method would have done on past data. Past results do not guarantee future results."],
+  ["Track record", "How often the app's past likely ranges actually contained the real price. It shows how far the method can be trusted."],
+  ["Risk", "The chance of losing money or getting less than you hoped for. Investments with higher possible rewards usually have higher risk."],
+  ["Time horizon", "How long you plan to keep your money invested. A short horizon makes big swings harder to ride out."],
+  ["Past performance", "What happened before. It does not tell you what will happen next, which is why this app never predicts prices."],
+];
 
 const state = {
   index: null,
@@ -19,14 +41,15 @@ const state = {
   scorecard: null,
   items: new Map(),
   trackedBySymbol: new Map(),
-  view: "markets",
   token: 0,
+  view: "markets",
   detailFrom: "markets",
   query: "",
   market: "ALL",
   sort: "name",
   limit: PAGE,
   resultsEl: null,
+  learnFilter: "",
   gid: 0,
 };
 
@@ -56,16 +79,25 @@ function svgEl(tag, attrs = {}) {
 const view = () => document.getElementById("view");
 const isNum = (v) => typeof v === "number" && Number.isFinite(v);
 
-/* ---------- formatting ---------- */
+/* ---------- plain-English formatting ---------- */
 
-function pctText(v, digits = 2) {
-  if (!isNum(v)) return "—";
-  const s = (v * 100).toFixed(digits) + "%";
-  return v > 0 ? "+" + s : s;
+// "▲ 1.23%" or "▼ 0.45%". The arrow and sign mean the direction is not shown by colour alone.
+function changeText(v, digits = 2) {
+  if (!isNum(v)) return "No data";
+  const s = Math.abs(v * 100).toFixed(digits) + "%";
+  if (v === 0) return "No change";
+  return (v > 0 ? "▲ " : "▼ ") + s;
 }
 
-function plainPct(v, digits = 1) {
-  return isNum(v) ? (v * 100).toFixed(digits) + "%" : "—";
+// Words for a change: "Went up 1.23%" or "Went down 0.45%".
+function changeWords(v, digits = 1) {
+  if (!isNum(v)) return "no data yet";
+  if (v === 0) return "no change";
+  return (v > 0 ? "went up " : "went down ") + Math.abs(v * 100).toFixed(digits) + "%";
+}
+
+function pct(v, digits = 1) {
+  return isNum(v) ? (v * 100).toFixed(digits) + "%" : "No data";
 }
 
 function trendClass(v) {
@@ -74,7 +106,7 @@ function trendClass(v) {
 }
 
 function money(v, currency, digits = 2) {
-  if (!isNum(v)) return "—";
+  if (!isNum(v)) return "No data";
   const locale = currency === "INR" ? "en-IN" : "en-US";
   return new Intl.NumberFormat(locale, {
     style: "currency",
@@ -88,8 +120,37 @@ function fmtInt(n) {
   return new Intl.NumberFormat("en-US").format(n);
 }
 
+function dateWords(iso) {
+  if (!iso) return "unknown date";
+  const d = new Date(iso.length === 10 ? iso + "T00:00:00" : iso);
+  if (isNaN(d)) return iso;
+  return d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+}
+
 function pill(v, label) {
-  return h("span", { class: "pill " + trendClass(v) }, label ?? pctText(v));
+  return h("span", { class: "pill " + trendClass(v) }, label ?? changeText(v));
+}
+
+// Search rows use short keys (t, m); watchlist items use full keys (type, market).
+function kindOf(row) { return row.t || row.type; }
+function marketOf(row) { return row.m || row.market; }
+
+function typeWords(row) {
+  switch (kindOf(row)) {
+    case "etf": return "ETF · a basket of companies that trades like a stock";
+    case "mutual_fund": return "Mutual fund · pooled money run by professionals";
+    case "index": return "Market index · a basket that tracks the market";
+    default: return "Company share";
+  }
+}
+
+function typeTag(row) {
+  switch (kindOf(row)) {
+    case "etf": return "ETF";
+    case "mutual_fund": return "Fund";
+    case "index": return "Index";
+    default: return marketOf(row) === "IN" ? "India" : "US";
+  }
 }
 
 function initials(name, symbol) {
@@ -105,18 +166,37 @@ function colorFor(seed) {
 }
 
 function avatar(label, seed) {
-  const c = colorFor(seed);
   return h("div", {
     class: "avatar",
-    style: `background: linear-gradient(135deg, ${c}, #a78bfa);`,
+    style: `background: linear-gradient(135deg, ${colorFor(seed)}, #a78bfa);`,
     "aria-hidden": "true",
   }, label.toUpperCase());
 }
 
-function tagFor(row) {
-  if (row.t === "mutual_fund") return "MF";
-  if (row.t === "etf") return "ETF";
-  return row.m === "IN" ? "NSE" : "US";
+/* ---------- plain explanations for each number ---------- */
+
+function bumpinessWords(vol) {
+  if (!isNum(vol)) return { label: "Not enough history", note: "There are not enough past prices to measure this yet." };
+  if (vol < 0.15) return { label: "Steady", note: "Its price has usually moved only a little from day to day." };
+  if (vol < 0.30) return { label: "Moderate", note: "Its price has had normal ups and downs. Expect noticeable moves." };
+  return { label: "Large swings", note: "Its price has jumped around a lot. The value of your money can change quickly." };
+}
+
+function togetherWords(corr) {
+  if (!isNum(corr)) return "Not enough history to compare";
+  if (corr >= 0.7) return "Moves closely with the benchmark";
+  if (corr >= 0.3) return "Moves partly with the benchmark";
+  return "Mostly moves on its own";
+}
+
+function fallWords(dd) {
+  if (!isNum(dd) || dd >= -0.005) return "At or very close to its highest price in the period.";
+  return `Currently ${pct(-dd)} below its highest price. To get back there, it needs to rise ${pct(1 / (1 + dd) - 1)}.`;
+}
+
+function maxFallWords(mdd) {
+  if (!isNum(mdd)) return "Not enough history yet.";
+  return `Its biggest drop from a previous high, over the last two years, was ${pct(-mdd)}.`;
 }
 
 /* ---------- data loading ---------- */
@@ -153,23 +233,21 @@ function trackedIdFor(row) {
 
 function sparkline(rows, height = 56) {
   const closes = rows.map((r) => r.c).filter(isNum);
-  if (closes.length < 2) return h("div", { class: "faint small" }, "No chart yet");
+  if (closes.length < 2) return h("div", { class: "faint small" }, "Chart not ready yet");
   const W = 300, H = 100;
   const lo = Math.min(...closes), hi = Math.max(...closes);
   const span = hi - lo || 1;
   const n = rows.length;
   const x = (i) => (i / (n - 1)) * W;
   const y = (v) => H - 6 - ((v - lo) / span) * (H - 12);
-  let d = "";
-  let first = null, last = null;
+  let d = "", first = null, last = null;
   rows.forEach((r, i) => {
     if (!isNum(r.c)) return;
     if (first === null) first = i;
     last = i;
     d += (d ? "L" : "M") + x(i).toFixed(1) + " " + y(r.c).toFixed(1);
   });
-  const up = closes[closes.length - 1] >= closes[0];
-  const color = up ? "#34d399" : "#fb7185";
+  const color = closes[closes.length - 1] >= closes[0] ? "#34d399" : "#fb7185";
   const id = "sp" + (++state.gid);
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none", "aria-hidden": "true" });
   const defs = svgEl("defs");
@@ -177,9 +255,9 @@ function sparkline(rows, height = 56) {
   grad.append(svgEl("stop", { offset: "0%", "stop-color": color, "stop-opacity": 0.28 }),
               svgEl("stop", { offset: "100%", "stop-color": color, "stop-opacity": 0 }));
   defs.append(grad);
-  const area = d + ` L${x(last).toFixed(1)} ${H} L${x(first).toFixed(1)} ${H} Z`;
-  svg.append(defs, svgEl("path", { d: area, fill: `url(#${id})` }),
-             svgEl("path", { d, fill: "none", stroke: color, "stroke-width": 2.2, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
+  svg.append(defs,
+    svgEl("path", { d: d + ` L${x(last).toFixed(1)} ${H} L${x(first).toFixed(1)} ${H} Z`, fill: `url(#${id})` }),
+    svgEl("path", { d, fill: "none", stroke: color, "stroke-width": 2.2, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
   return h("div", { class: "spark", style: `height:${height}px` }, svg);
 }
 
@@ -207,20 +285,18 @@ function areaChart(rows, currency) {
   const firstIdx = rows.findIndex((r) => isNum(r.c));
   let lastIdx = n - 1;
   while (lastIdx > 0 && !isNum(rows[lastIdx].c)) lastIdx--;
-  const up = rows[lastIdx].c >= rows[firstIdx].c;
-  const color = up ? "#34d399" : "#fb7185";
+  const color = rows[lastIdx].c >= rows[firstIdx].c ? "#34d399" : "#fb7185";
   const line = pathFor("c");
   const area = `${line} L${x(lastIdx).toFixed(1)} ${H - PB} L${x(firstIdx).toFixed(1)} ${H - PB} Z`;
 
   const id = "ca" + (++state.gid);
-  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Price chart" });
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Price over time" });
   const defs = svgEl("defs");
   const grad = svgEl("linearGradient", { id, x1: 0, y1: 0, x2: 0, y2: 1 });
   grad.append(svgEl("stop", { offset: "0%", "stop-color": color, "stop-opacity": 0.32 }),
               svgEl("stop", { offset: "100%", "stop-color": color, "stop-opacity": 0 }));
   defs.append(grad);
   svg.append(defs);
-
   for (const f of [0.25, 0.5, 0.75]) {
     const gy = PT + f * (H - PT - PB);
     svg.append(svgEl("line", { x1: PL, x2: W - PR, y1: gy, y2: gy, stroke: "rgba(255,255,255,0.06)", "stroke-dasharray": "3 5" }));
@@ -229,8 +305,7 @@ function areaChart(rows, currency) {
     svgEl("path", { d: area, fill: `url(#${id})` }),
     svgEl("path", { d: pathFor("s200"), fill: "none", stroke: "#c084fc", "stroke-width": 1.4, opacity: 0.85, "stroke-dasharray": "4 4" }),
     svgEl("path", { d: pathFor("s50"), fill: "none", stroke: "#fbbf24", "stroke-width": 1.4, opacity: 0.9 }),
-    svgEl("path", { d: line, fill: "none", stroke: color, "stroke-width": 2.4, "stroke-linejoin": "round", "stroke-linecap": "round" }),
-  );
+    svgEl("path", { d: line, fill: "none", stroke: color, "stroke-width": 2.4, "stroke-linejoin": "round", "stroke-linecap": "round" }));
 
   const cross = svgEl("line", { y1: PT, y2: H - PB, stroke: "rgba(255,255,255,0.35)", visibility: "hidden" });
   const dot = svgEl("circle", { r: 4.5, fill: color, stroke: "#06080f", "stroke-width": 2, visibility: "hidden" });
@@ -244,17 +319,14 @@ function areaChart(rows, currency) {
     const rect = svg.getBoundingClientRect();
     if (!rect.width || !isNum(evt.clientX)) return;
     const px = ((evt.clientX - rect.left) / rect.width) * W;
-    let idx = Math.round(((px - PL) / (W - PL - PR)) * (n - 1));
-    idx = Math.max(0, Math.min(n - 1, idx));
+    let idx = Math.max(0, Math.min(n - 1, Math.round(((px - PL) / (W - PL - PR)) * (n - 1))));
     let j = idx;
     while (j >= 0 && !(rows[j] && isNum(rows[j].c))) j--;
     if (j < 0) return;
     const r = rows[j];
-    cross.setAttribute("x1", x(j)); cross.setAttribute("x2", x(j));
-    cross.setAttribute("visibility", "visible");
-    dot.setAttribute("cx", x(j)); dot.setAttribute("cy", y(r.c));
-    dot.setAttribute("visibility", "visible");
-    tip.textContent = `${r.d} · ${money(r.c, currency)}`;
+    cross.setAttribute("x1", x(j)); cross.setAttribute("x2", x(j)); cross.setAttribute("visibility", "visible");
+    dot.setAttribute("cx", x(j)); dot.setAttribute("cy", y(r.c)); dot.setAttribute("visibility", "visible");
+    tip.textContent = `${dateWords(r.d)}: ${money(r.c, currency)}`;
     tip.style.display = "block";
     tip.style.left = `${(x(j) / W) * 100}%`;
   };
@@ -269,46 +341,46 @@ function areaChart(rows, currency) {
   return wrap;
 }
 
-/* ---------- row components ---------- */
+/* ---------- row and card components ---------- */
 
 function universeRow(u) {
-  const isFund = u.t === "mutual_fund";
-  const tracked = trackedIdFor(u) !== null;
+  const isFund = kindOf(u) === "mutual_fund";
+  const inWatchlist = trackedIdFor(u) !== null;
   return h("button", { type: "button", class: "row", onclick: () => openUniverse(u) },
     avatar(initials(u.n, u.s), u.s),
     h("div", { class: "row-main" },
       h("div", { class: "row-top" },
         h("span", { class: "sym" }, u.s),
-        h("span", { class: "tag" }, tagFor(u)),
-        tracked ? h("span", { class: "tag track" }, "Tracked") : null),
+        h("span", { class: "tag", title: typeWords(u) }, typeTag(u)),
+        inWatchlist ? h("span", { class: "tag track" }, "Charted") : null),
       h("div", { class: "name" }, u.n)),
     h("div", { class: "row-right" },
       h("div", { class: "price" }, money(u.p, u.c, isFund ? 4 : 2)),
       isFund
-        ? h("span", { class: "pill flat" }, u.dt ? "NAV " + u.dt : "NAV")
-        : pill(u.d)));
+        ? h("span", { class: "pill flat", title: "Price per unit, updated once a day" }, u.dt ? "Price on " + dateWords(u.dt) : "Price per unit")
+        : pill(u.d, "Today " + changeText(u.d))));
 }
 
 function moverRow(u) {
-  return h("button", { type: "button", class: "mover-row", onclick: () => openUniverse(u), style: "background:none;border:0;border-top:1px solid var(--line);width:100%;text-align:left;color:inherit;" },
+  return h("button", { type: "button", class: "mover-row", onclick: () => openUniverse(u) },
     h("b", {}, u.s), pill(u.d));
 }
 
-function trackedCard(item) {
-  const rows = item.history.slice(-63);
+function watchCard(item) {
+  const m = item.metrics;
   return h("button", { type: "button", class: "card tcard", onclick: () => openDetail(item.id, state.view) },
     h("div", { class: "tcard-head" },
       h("div", {},
         h("div", { class: "tcard-name" }, item.name),
-        h("div", { class: "faint small" }, `${item.symbol || item.id} · ${item.market}`)),
+        h("div", { class: "faint small" }, `${item.symbol || item.id} · ${item.market === "US" ? "US" : "India"}`)),
       h("div", { style: "text-align:right" },
         h("div", { class: "price num" }, money(item.last_price, item.currency)),
-        pill(item.day_change, "1D " + pctText(item.day_change)))),
-    sparkline(rows),
+        pill(item.day_change, "Today " + changeText(item.day_change)))),
+    sparkline(item.history.slice(-63)),
     h("div", { class: "stats3" },
-      statCell("1M", pctText(item.metrics.return_1m), trendClass(item.metrics.return_1m)),
-      statCell("YTD", pctText(item.metrics.return_ytd), trendClass(item.metrics.return_ytd)),
-      statCell("Vol", plainPct(item.metrics.volatility_1y, 0), "")));
+      statCell("Last month", changeText(m.return_1m, 1), trendClass(m.return_1m)),
+      statCell("This year", changeText(m.return_ytd, 1), trendClass(m.return_ytd)),
+      statCell("How bumpy", bumpinessWords(m.volatility_1y).label, "")));
 }
 
 function statCell(label, value, cls) {
@@ -323,8 +395,17 @@ function sectionHead(title, meta) {
   return h("div", { class: "section-head" }, h("h2", {}, title), meta ? h("span", {}, meta) : null);
 }
 
+function callout(title, ...body) {
+  return h("section", { class: "callout" }, h("h3", {}, title), ...body);
+}
+
 function skeletons(n = 5) {
   return h("div", { class: "list" }, ...Array.from({ length: n }, () => h("div", { class: "skeleton" })));
+}
+
+function lessonCards(lessons) {
+  if (!lessons || !lessons.length) return [h("p", { class: "muted" }, "Not enough price history yet to explain this stock.")];
+  return lessons.map((l) => h("div", { class: "card lesson" }, h("h4", {}, l.title), h("p", {}, l.text)));
 }
 
 /* ---------- search and ranking ---------- */
@@ -346,9 +427,9 @@ function searchRows(rows, query) {
   const hits = [];
   for (const row of rows) {
     const score = scoreRow(row, q);
-    if (score > 0) hits.push({ row, score, tracked: trackedIdFor(row) ? 1 : 0 });
+    if (score > 0) hits.push({ row, score, charted: trackedIdFor(row) ? 1 : 0 });
   }
-  hits.sort((a, b) => b.score - a.score || b.tracked - a.tracked || a.row.n.length - b.row.n.length);
+  hits.sort((a, b) => b.score - a.score || b.charted - a.charted || a.row.n.length - b.row.n.length);
   return hits.map((x) => x.row);
 }
 
@@ -365,9 +446,7 @@ function marketRows() {
 const SORT_KEYS = { d: "d", w: "w", mo: "mo", ytd: "ytd" };
 
 function sortRows(rows) {
-  if (state.sort === "name") {
-    return [...rows].sort((a, b) => a.n.localeCompare(b.n));
-  }
+  if (state.sort === "name") return [...rows].sort((a, b) => a.n.localeCompare(b.n));
   const key = SORT_KEYS[state.sort];
   return [...rows].sort((a, b) => {
     const va = isNum(a[key]) ? a[key] : -Infinity;
@@ -376,27 +455,27 @@ function sortRows(rows) {
   });
 }
 
-/* ---------- markets view ---------- */
+/* ---------- search view ---------- */
 
 function renderMarkets() {
   const root = view();
   root.replaceChildren();
   if (!state.universe) {
     root.append(
-      h("h1", { class: "h-title" }, "Markets"),
-      h("div", { class: "banner" }, "The full market directory is not available yet. Your watchlist still works from the Watchlist tab."),
-    );
+      h("h1", { class: "h-title" }, "Search"),
+      callout("The full search list is not ready yet",
+        h("p", {}, "It is built automatically once a day. You can still use the Watchlist tab, which has the full charts for the stocks and funds we follow.")));
     return;
   }
 
   const input = h("input", {
     type: "search",
     id: "q",
-    placeholder: `Search ${fmtInt(state.universe.rows.length)} stocks and funds`,
+    placeholder: "Type a company or fund name, e.g. Apple or Parag Parikh",
     autocomplete: "off",
     autocapitalize: "off",
     spellcheck: "false",
-    "aria-label": "Search stocks and funds",
+    "aria-label": "Search for a company or fund",
     value: state.query,
   });
   const wrap = h("div", { class: "search" + (state.query ? " has-value" : "") },
@@ -422,7 +501,7 @@ function renderMarkets() {
     renderResults();
   });
 
-  const chips = h("div", { class: "chips", role: "group", "aria-label": "Market" },
+  const chips = h("div", { class: "chips", role: "group", "aria-label": "Show" },
     ...MARKET_CHIPS.map(([key, label]) => h("button", {
       type: "button",
       class: "chip",
@@ -431,7 +510,7 @@ function renderMarkets() {
     }, label)));
 
   const sortBar = h("div", { class: "sortbar" },
-    h("span", { class: "faint small" }, state.query ? "Best match first" : "Sorted by"),
+    h("span", { class: "faint small" }, state.query ? "Closest match first" : "Sort by"),
     h("div", { class: "seg", role: "group", "aria-label": "Sort" },
       ...SORTS.map(([key, label]) => h("button", {
         type: "button",
@@ -442,13 +521,20 @@ function renderMarkets() {
   state.resultsEl = h("div", { id: "results" });
 
   root.append(
-    h("h1", { class: "h-title" }, "Markets"),
-    h("p", { class: "h-sub" }, `Every listed US stock and ETF, every NSE equity, and every AMFI mutual fund.`),
+    h("h1", { class: "h-title" }, "Search"),
+    h("p", { class: "h-sub" }, `Find any listed company, ETF or mutual fund in India and the US: ${fmtInt(state.universe.rows.length)} in total.`),
+    h("details", { class: "intro" },
+      h("summary", {}, "New here? Read this first"),
+      h("ol", {},
+        h("li", {}, "Type a name, such as Apple or Reliance. You can also type a stock symbol like AAPL."),
+        h("li", {}, "Tap a result to see its price, how it has moved, and a plain explanation."),
+        h("li", {}, "Results marked ‘Charted’ have a full chart, lessons and a likely range."),
+        h("li", {}, "The prices shown are from the last update, not live. Nothing here is advice to buy or sell.")),
+      h("p", { class: "faint small" }, "Words like ‘NAV’ or ‘volatility’ are explained in the Learn tab.")),
     wrap,
     chips,
     sortBar,
-    state.resultsEl,
-  );
+    state.resultsEl);
   renderResults();
   if (state.query) input.focus({ preventScroll: true });
 }
@@ -462,10 +548,11 @@ function renderResults() {
   if (state.query) {
     const hits = searchRows(rows, state.query);
     if (!hits.length) {
-      el.append(h("div", { class: "empty" }, `No match for “${state.query}”. Try the company name or the NSE symbol.`));
+      el.append(h("div", { class: "empty" },
+        `Nothing matches “${state.query}”. Try a shorter word, the company name, or the stock symbol.`));
       return;
     }
-    el.append(sectionHead("Results", `${fmtInt(hits.length)} found`));
+    el.append(sectionHead("Matches", `${fmtInt(hits.length)} found`));
     el.append(h("div", { class: "list" }, ...hits.slice(0, state.limit).map(universeRow)));
     if (hits.length > state.limit) el.append(moreButton(hits.length));
     return;
@@ -476,15 +563,15 @@ function renderResults() {
     const up = movers.filter((r) => r.d > 0).sort((a, b) => b.d - a.d).slice(0, 5);
     const down = movers.filter((r) => r.d < 0).sort((a, b) => a.d - b.d).slice(0, 5);
     if (up.length || down.length) {
-      el.append(sectionHead("Movers today", "Stocks and ETFs"));
+      el.append(sectionHead("Biggest moves today", "These are not recommendations"));
       el.append(h("div", { class: "movers" },
-        h("div", { class: "card mover" }, h("h3", {}, "Gainers"), ...up.map(moverRow)),
-        h("div", { class: "card mover" }, h("h3", {}, "Losers"), ...down.map(moverRow))));
+        h("div", { class: "card mover" }, h("h3", {}, "Went up most"), ...up.map(moverRow)),
+        h("div", { class: "card mover" }, h("h3", {}, "Went down most"), ...down.map(moverRow))));
     }
   }
 
   const ordered = sortRows(rows);
-  el.append(sectionHead("Browse", `${fmtInt(ordered.length)} listings`));
+  el.append(sectionHead("All listings", `${fmtInt(ordered.length)} shown in this list`));
   el.append(h("div", { class: "list" }, ...ordered.slice(0, state.limit).map(universeRow)));
   if (ordered.length > state.limit) el.append(moreButton(ordered.length));
 }
@@ -505,9 +592,8 @@ function openUniverse(u) {
 
 /* ---------- detail views ---------- */
 
-function backButton(to) {
-  return h("button", { type: "button", class: "back", onclick: () => { state.view = to; render(); } },
-    "← Back");
+function backButton(to, label = "Back") {
+  return h("button", { type: "button", class: "back", onclick: () => { state.view = to; render(); } }, "← " + label);
 }
 
 async function openDetail(id, from) {
@@ -523,8 +609,14 @@ async function openDetail(id, from) {
     renderDetail(item);
   } catch (err) {
     root.replaceChildren(backButton(state.detailFrom),
-      h("div", { class: "banner" }, "Could not load this item: " + err.message));
+      callout("This could not be loaded", h("p", {}, "Please try again later. Details: " + err.message)));
   }
+}
+
+function keyNumber(label, value, explanation, cls = "") {
+  return h("div", { class: "keynum" },
+    h("div", { class: "keynum-top" }, h("span", {}, label), h("b", { class: cls }, value)),
+    h("p", { class: "faint small" }, explanation));
 }
 
 function renderDetail(item) {
@@ -532,9 +624,10 @@ function renderDetail(item) {
   root.replaceChildren();
   const m = item.metrics;
   const sym = item.symbol || item.id;
+  const bump = bumpinessWords(m.volatility_1y);
   let days = 63;
   const chartHost = h("div");
-  const rangeBar = h("div", { class: "range", role: "group", "aria-label": "Chart range" },
+  const rangeBar = h("div", { class: "range", role: "group", "aria-label": "Time period for the chart" },
     ...RANGES.map(([label, n]) => h("button", {
       type: "button",
       "aria-pressed": n === days ? "true" : "false",
@@ -559,58 +652,50 @@ function renderDetail(item) {
         avatar(initials(item.name, sym), sym),
         h("div", {},
           h("h2", {}, item.name),
-          h("div", { class: "faint small" }, `${sym} · ${item.market} · ${item.type.replace("_", " ")}`))),
+          h("div", { class: "faint small" }, `${sym} · ${item.market === "US" ? "US" : "India"}`))),
+      h("p", { class: "hero-type" }, typeWords(item)),
       h("div", { class: "hero-price num" }, money(item.last_price, item.currency)),
       h("div", { class: "row-top" },
-        pill(item.day_change, "1D " + pctText(item.day_change)),
-        h("span", { class: "hero-meta" }, `Last close ${item.last_date}${item.stale ? " · stale: last update failed" : ""}`))),
+        pill(item.day_change, changeWords(item.day_change) === "no change" ? "No change today" : "Today it " + changeWords(item.day_change))),
+      h("p", { class: "hero-meta" },
+        `Price as of ${dateWords(item.last_date)}. Updated once a day, so it is not live.`,
+        item.stale ? " The latest update failed, so this may be old." : "")),
+    callout("What this means in one line",
+      h("p", {}, `Over the last month it ${changeWords(m.return_1m)}. Over this year so far it ${changeWords(m.return_ytd)}. Its price has been ${bump.label.toLowerCase()} recently.`)),
     h("section", { class: "card", style: "padding:14px" },
+      h("h2", { class: "chart-title" }, "Price over time"),
       rangeBar, chartHost,
       h("div", { class: "legend" },
         h("span", {}, h("i", { style: "background:#7dd3fc" }), "Price"),
-        h("span", {}, h("i", { style: "background:#fbbf24" }), "50-day avg"),
-        h("span", {}, h("i", { style: "background:#c084fc" }), "200-day avg"))),
-    h("div", { class: "tiles" },
-      tile("1 week", pctText(m.return_1w), trendClass(m.return_1w)),
-      tile("1 month", pctText(m.return_1m), trendClass(m.return_1m)),
-      tile("3 months", pctText(m.return_3m), trendClass(m.return_3m)),
-      tile("1 year", pctText(m.return_1y), trendClass(m.return_1y)),
-      tile("Year to date", pctText(m.return_ytd), trendClass(m.return_ytd)),
-      tile("Volatility", plainPct(m.volatility_1y), ""),
-      tile("Max drawdown", pctText(m.max_drawdown), "down"),
-      tile("Below peak", pctText(m.current_drawdown), trendClass(m.current_drawdown))),
-    sectionHead("Forecast range", "a teaching estimate"),
-    h("section", { class: "card", style: "padding:14px 16px" },
-      h("p", { class: "muted small", style: "margin:0 0 6px" }, item.forecast.method),
-      ...bands.map((b) => h("div", { class: "fc-band" },
-        h("span", {}, `${b.label} · ${b.horizon_days} days`),
-        h("span", { class: "num" }, `${money(b.low, item.currency)} – ${money(b.high, item.currency)}`))),
-      ...Object.entries(bt).filter(([, v]) => v).map(([label, v]) => h("p", { class: "small faint", style: "margin:10px 0 0" },
-        `Backtest ${label}, ${fmtInt(v.windows)} windows: band held ${plainPct(v.actual_coverage, 0)} of the time (aim ${plainPct(v.target_coverage, 0)}). Flat guess error ${plainPct(v.flat_error)}, trend guess ${plainPct(v.trend_error)}.`))),
-    sectionHead("What this shows you"),
+        h("span", {}, h("i", { style: "background:#fbbf24" }), "Average of the last 50 days (smoother trend)"),
+        h("span", {}, h("i", { style: "background:#c084fc" }), "Average of the last 200 days"))),
+    sectionHead("Key numbers", "with plain explanations"),
+    h("section", { class: "card keynums" },
+      keyNumber("Last month", changeText(m.return_1m, 1), "How much the price changed over about one month of trading.", trendClass(m.return_1m)),
+      keyNumber("This year so far", changeText(m.return_ytd, 1), "How much the price changed since the last trading day of last year.", trendClass(m.return_ytd)),
+      keyNumber("Over one year", changeText(m.return_1y, 1), "How much the price changed over the last year.", trendClass(m.return_1y)),
+      keyNumber("How bumpy", `${bump.label}`, `${bump.note} Measured as ${pct(m.volatility_1y)} a year.`),
+      keyNumber("Biggest fall", isNum(m.max_drawdown) ? pct(-m.max_drawdown) : "No data", maxFallWords(m.max_drawdown), "down"),
+      keyNumber("Below its peak now", isNum(m.current_drawdown) ? pct(-m.current_drawdown) : "No data", fallWords(m.current_drawdown)),
+      keyNumber("Moves with the market", isNum(m.correlation_1y) ? m.correlation_1y.toFixed(2) : "No data",
+        `${togetherWords(m.correlation_1y)}. The benchmark is a market index used for comparison.`)),
+    sectionHead("Likely range", "not a prediction"),
+    callout("How to read this range",
+      h("p", {}, "The app looks at how bumpy the price has been and marks a band it would often stay inside. The band only shows what is typical. It cannot tell you where the price is going."),
+      ...bands.map((b) => h("p", { class: "range-line" },
+        h("b", {}, `${b.label === "1M" ? "Next month" : "Next 3 months"}: `),
+        `${money(b.low, item.currency)} to ${money(b.high, item.currency)}`)),
+      ...Object.entries(bt).filter(([, v]) => v).map(([label, v]) => h("p", { class: "faint small" },
+        `How accurate was this for ${label === "1M" ? "one month" : "three months"}? Over ${fmtInt(v.windows)} past periods, the real price landed inside the band ${pct(v.actual_coverage, 0)} of the time. We aim for ${pct(v.target_coverage, 0)}.`))),
+    sectionHead("What to learn from this", "built from its own numbers"),
     ...lessonCards(item.lessons),
-  );
+    h("p", { class: "faint small center" }, "Unfamiliar word? See the Learn tab for plain definitions."));
 }
 
 function renderUntracked(u) {
   const root = view();
   root.replaceChildren();
-  const isFund = u.t === "mutual_fund";
-  const id = (u.y || u.s).replace(/[^A-Za-z0-9_-]/g, "_");
-  const snippet = isFund
-    ? { id, name: u.n, market: u.m, type: "mutual_fund", scheme_code: u.s }
-    : { id, name: u.n, market: u.m, type: u.t === "etf" ? "etf" : "stock", symbol: u.y };
-  const text = JSON.stringify(snippet, null, 2);
-  const copy = h("button", {
-    type: "button",
-    class: "back",
-    style: "margin:10px 0 0",
-    onclick: async () => {
-      try { await navigator.clipboard.writeText(text); copy.textContent = "Copied"; }
-      catch { copy.textContent = "Select and copy the text above"; }
-    },
-  }, "Copy snippet");
-
+  const isFund = kindOf(u) === "mutual_fund";
   root.append(
     backButton(state.detailFrom),
     h("section", { class: "card hero" },
@@ -618,126 +703,135 @@ function renderUntracked(u) {
         avatar(initials(u.n, u.s), u.s),
         h("div", {},
           h("h2", {}, u.n),
-          h("div", { class: "faint small" }, `${u.s} · ${u.m} · ${isFund ? "mutual fund" : u.t}`))),
+          h("div", { class: "faint small" }, `${u.s} · ${u.m === "US" ? "US" : "India"}`))),
+      h("p", { class: "hero-type" }, typeWords(u)),
       h("div", { class: "hero-price num" }, money(u.p, u.c, isFund ? 4 : 2)),
       h("div", { class: "row-top" },
-        isFund ? h("span", { class: "pill flat" }, "Latest NAV") : pill(u.d, "1D " + pctText(u.d)),
-        h("span", { class: "hero-meta" }, `As of ${u.dt || "—"}${u.stale ? " · stale" : ""}`))),
-    h("div", { class: "tiles" },
-      tile("1 week", pctText(u.w), trendClass(u.w)),
-      tile("1 month", pctText(u.mo), trendClass(u.mo)),
-      tile("Year to date", pctText(u.ytd), trendClass(u.ytd)),
-      tile("1 year", pctText(u.yr), trendClass(u.yr))),
-    h("section", { class: "card note" },
-      h("p", { style: "margin:0 0 8px;color:var(--text)" }, "Charts, forecasts and lessons are available for tracked holdings."),
-      h("p", { style: "margin:0 0 8px" }, "To track this, add the snippet below to the list in config/watchlist.json, commit it, and run the update workflow once."),
-      h("code", { style: "display:block;white-space:pre;overflow-x:auto;padding:12px;font-size:.78rem" }, text),
-      copy),
-  );
+        isFund
+          ? h("span", { class: "pill flat" }, "Price per unit (NAV)")
+          : pill(u.d, "Today " + changeText(u.d))),
+      h("p", { class: "hero-meta" }, `Price as of ${dateWords(u.dt)}. Updated once a day, so it is not live.`)),
+    h("section", { class: "card keynums" },
+      keyNumber("Last week", changeText(u.w, 1), "How much the price changed over about one week.", trendClass(u.w)),
+      keyNumber("Last month", changeText(u.mo, 1), "How much the price changed over about one month.", trendClass(u.mo)),
+      keyNumber("This year so far", changeText(u.ytd, 1), "How much the price changed since the last trading day of last year.", trendClass(u.ytd)),
+      keyNumber("Over one year", changeText(u.yr, 1), "How much the price changed over the last year.", trendClass(u.yr))),
+    isFund
+      ? callout("About this fund's price",
+          h("p", {}, "Mutual fund prices (NAVs) are worked out once a day after the market closes. Short-term moves are not shown for this fund, only its latest price."))
+      : callout("Charts and lessons",
+          h("p", {}, "This listing has the recent numbers above, but no full chart, likely range or lessons yet. Those are prepared for the stocks and funds we follow closely. Use the Watchlist tab to see them.")));
 }
 
-function lessonCards(lessons) {
-  if (!lessons || !lessons.length) return [h("p", { class: "muted" }, "Not enough history for lessons yet.")];
-  return lessons.map((l) => h("div", { class: "card lesson" }, h("h4", {}, l.title), h("p", {}, l.text)));
-}
-
-/* ---------- watch, learn, forecast views ---------- */
+/* ---------- watchlist, learn and outlook views ---------- */
 
 async function loadMany(items) {
   const results = await Promise.allSettled(items.map((i) => loadItem(i.id)));
   return items.map((meta, idx) => ({ meta, item: results[idx].status === "fulfilled" ? results[idx].value : null }));
 }
 
+function pageHead(title, sub) {
+  return [h("h1", { class: "h-title" }, title), h("p", { class: "h-sub" }, sub)];
+}
+
 async function renderWatch(token) {
   const root = view();
-  root.replaceChildren(
-    h("h1", { class: "h-title" }, "Watchlist"),
-    h("p", { class: "h-sub" }, "Your tracked holdings, with charts, forecasts and lessons."),
-    skeletons(3));
+  root.replaceChildren(...pageHead("Watchlist", "The stocks and funds we follow closely. Each has a full chart, a likely range and plain lessons."), skeletons(3));
   const loaded = await loadMany(holdings());
   if (token !== state.token) return;
-  const grid = h("div", { class: "grid-2" });
   const ready = loaded.filter((x) => x.item);
-  ready.forEach(({ item }) => grid.append(trackedCard(item)));
-  root.replaceChildren(
-    h("h1", { class: "h-title" }, "Watchlist"),
-    h("p", { class: "h-sub" }, `${ready.length} tracked ${ready.length === 1 ? "holding" : "holdings"}. Tap one for the full view.`));
+  const content = [];
   if (!ready.length) {
-    root.append(h("div", { class: "card empty" }, "No holdings loaded yet. Check config/watchlist.json and the update workflow."));
+    content.push(callout("Nothing to show yet", h("p", {}, "The watchlist is loaded from the latest update. Please check back later.")));
   } else {
-    root.append(grid);
+    content.push(h("div", { class: "grid-2" }, ...ready.map(({ item }) => watchCard(item))));
   }
   const bench = await loadMany(benchmarks());
   if (token !== state.token) return;
   const benchReady = bench.filter((x) => x.item);
   if (benchReady.length) {
-    root.append(sectionHead("Benchmarks", "for comparison"));
-    const bgrid = h("div", { class: "grid-2" });
-    benchReady.forEach(({ item }) => bgrid.append(trackedCard(item)));
-    root.append(bgrid);
+    content.push(sectionHead("Market comparisons", "benchmarks"),
+      h("p", { class: "faint small" }, "A benchmark is a market index. It shows how the wider market did, so you can compare."),
+      h("div", { class: "grid-2" }, ...benchReady.map(({ item }) => watchCard(item))));
   }
+  root.replaceChildren(...pageHead("Watchlist", "The stocks and funds we follow closely. Each has a full chart, a likely range and plain lessons."), ...content);
 }
 
-async function renderLearn(token) {
+function glossaryList(filter) {
+  const q = filter.trim().toLowerCase();
+  const items = TERMS.filter(([term, def]) => !q || term.toLowerCase().includes(q) || def.toLowerCase().includes(q));
+  if (!items.length) return h("div", { class: "empty" }, `No word matches “${filter}”.`);
+  return h("dl", { class: "glossary" }, ...items.flatMap(([term, def]) => [
+    h("dt", {}, term),
+    h("dd", {}, def),
+  ]));
+}
+
+function renderLearnPage() {
   const root = view();
   root.replaceChildren(
-    h("h1", { class: "h-title" }, "Learn"),
-    h("p", { class: "h-sub" }, "Plain-English lessons built from each holding's own numbers. They explain, they do not advise."),
-    skeletons(2));
-  const loaded = await loadMany(holdings());
+    ...pageHead("Learn", "Plain definitions of the words you will see in this app."),
+    callout("Three things to remember",
+      h("p", {}, "1. Past prices do not tell you what will happen next."),
+      h("p", {}, "2. A bigger possible reward usually comes with bigger risk."),
+      h("p", {}, "3. This app shows information only. It is not advice to buy, sell or hold anything. For decisions about your money, speak to a qualified adviser.")),
+    h("div", { class: "search", style: "margin-top:12px" },
+      h("input", {
+        type: "search",
+        placeholder: "Search the words, e.g. NAV or volatility",
+        "aria-label": "Search definitions",
+        value: state.learnFilter,
+        oninput: (ev) => {
+          state.learnFilter = ev.target.value;
+          const old = document.getElementById("gloss");
+          if (old) old.replaceWith(glossaryList(state.learnFilter));
+        },
+      })),
+    h("div", { id: "gloss" }, glossaryList(state.learnFilter)));
+}
+
+async function renderOutlook(token) {
+  const root = view();
+  root.replaceChildren(...pageHead("Outlook", "Likely ranges and how accurate they have been. These are not predictions."), skeletons(2));
+  const loaded = await loadMany(holdings().concat(benchmarks()));
   if (token !== state.token) return;
-  root.replaceChildren(
-    h("h1", { class: "h-title" }, "Learn"),
-    h("p", { class: "h-sub" }, "Plain-English lessons built from each holding's own numbers. They explain, they do not advise."));
+  const content = [
+    callout("Read this first",
+      h("p", {}, "No app can know where a price will go. What this page shows is how far a price has typically moved, and how accurate that estimate was in the past."),
+      h("p", {}, "‘Flat guess’ means assuming tomorrow's price equals today's. ‘Trend guess’ assumes the recent direction carries on for a while. The app compares them so you can see which has been more accurate.")),
+    scorecardBlock(),
+  ];
   for (const { meta, item } of loaded) {
-    root.append(sectionHead(meta.name));
-    if (!item) { root.append(h("p", { class: "muted" }, "Data unavailable right now.")); continue; }
-    root.append(...lessonCards(item.lessons));
+    content.push(sectionHead(meta.name));
+    if (!item) { content.push(h("p", { class: "muted" }, "Data is not available right now.")); continue; }
+    const bands = item.forecast.bands || [];
+    content.push(h("section", { class: "card", style: "padding:14px 16px" },
+      ...bands.map((b) => h("div", { class: "fc-band" },
+        h("span", {}, b.label === "1M" ? "Next month (typical range)" : "Next 3 months (typical range)"),
+        h("span", { class: "num" }, `${money(b.low, item.currency)} to ${money(b.high, item.currency)}`)))));
   }
+  root.replaceChildren(...pageHead("Outlook", "Likely ranges and how accurate they have been. These are not predictions."), ...content);
 }
 
 function scorecardBlock() {
   const sc = state.scorecard;
   if (!sc || !sc.overall || !sc.overall.graded) {
     return h("section", { class: "card", style: "padding:16px" },
-      h("h3", { style: "margin:0 0 6px" }, "Scorecard"),
+      h("h3", { style: "margin:0 0 6px" }, "Track record"),
       h("p", { class: "muted", style: "margin:0" },
-        "No forecasts have been graded yet. Each run stores the day's forecasts, and they are graded when their target dates pass. Check back in a few weeks."),
-      sc && sc.pending ? h("p", { class: "faint small", style: "margin:8px 0 0" }, `${fmtInt(sc.pending)} forecasts pending.`) : null);
+        "The app checks its past likely ranges against what really happened. This check starts once enough time has passed, so there is no track record yet."),
+      sc && sc.pending ? h("p", { class: "faint small", style: "margin:8px 0 0" }, `${fmtInt(sc.pending)} ranges are waiting for their dates to pass.`) : null);
   }
   const o = sc.overall;
   return h("section", { class: "card", style: "padding:16px" },
-    h("h3", { style: "margin:0 0 4px" }, "Scorecard"),
-    h("p", { class: "muted small", style: "margin:0" }, `${fmtInt(o.graded)} graded forecasts`),
+    h("h3", { style: "margin:0 0 4px" }, "Track record"),
+    h("p", { class: "muted small", style: "margin:0" }, `Based on ${fmtInt(o.graded)} past ranges that have been checked.`),
     h("div", { class: "score" },
-      tile("Inside band", plainPct(o.inside_band_rate, 0)),
-      tile("Aim", plainPct(sc.target_coverage, 0)),
-      tile("Trend wins", plainPct(o.trend_beat_flat_rate, 0))),
+      tile("Hit the range", pct(o.inside_band_rate, 0)),
+      tile("Aim for", pct(sc.target_coverage, 0)),
+      tile("Trend guess was closer", pct(o.trend_beat_flat_rate, 0))),
     h("p", { class: "small faint", style: "margin:8px 0 0" },
-      `Average error: flat guess ${plainPct(o.flat_error_avg)}, trend guess ${plainPct(o.trend_error_avg)}. If the band lands inside far less often than the aim, the bands are too narrow.`));
-}
-
-async function renderForecast(token) {
-  const root = view();
-  root.replaceChildren(
-    h("h1", { class: "h-title" }, "Forecasts"),
-    h("p", { class: "h-sub" }, "Estimates, not predictions. A band shows the range the past would have expected."),
-    skeletons(2));
-  const loaded = await loadMany(holdings().concat(benchmarks()));
-  if (token !== state.token) return;
-  root.replaceChildren(
-    h("h1", { class: "h-title" }, "Forecasts"),
-    h("p", { class: "h-sub" }, "Estimates, not predictions. A band shows the range the past would have expected."),
-    scorecardBlock());
-  for (const { meta, item } of loaded) {
-    root.append(sectionHead(meta.name));
-    if (!item) { root.append(h("p", { class: "muted" }, "Data unavailable right now.")); continue; }
-    const bands = item.forecast.bands || [];
-    root.append(h("section", { class: "card", style: "padding:14px 16px" },
-      ...bands.map((b) => h("div", { class: "fc-band" },
-        h("span", {}, `${b.label} · flat ${money(b.point, item.currency)}`),
-        h("span", { class: "num" }, `${money(b.low, item.currency)} – ${money(b.high, item.currency)}`)))));
-  }
+      `On average, the flat guess was off by ${pct(o.flat_error_avg)} and the trend guess by ${pct(o.trend_error_avg)}. If ‘Hit the range’ is far below ‘Aim for’, the ranges are too narrow and should be treated with more caution.`));
 }
 
 /* ---------- navigation ---------- */
@@ -752,9 +846,9 @@ function render() {
   }
   switch (state.view) {
     case "watch": renderWatch(token); break;
-    case "learn": renderLearn(token); break;
-    case "forecast": renderForecast(token); break;
-    case "detail": break; // detail is rendered by openDetail
+    case "learn": renderLearnPage(); break;
+    case "forecast": renderOutlook(token); break;
+    case "detail": break;
     default: renderMarkets();
   }
   window.scrollTo({ top: 0 });
@@ -774,7 +868,9 @@ function setStatus() {
   const stamp = (state.universe && state.universe.updated_at) || state.index.updated_at;
   if (stamp) {
     const d = new Date(stamp);
-    parts.push("Updated " + (isNaN(d) ? stamp : d.toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })));
+    if (!isNaN(d)) {
+      parts.push("Last updated " + d.toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }));
+    }
   }
   if (state.universe) parts.push(fmtInt(state.universe.count) + " listings");
   document.getElementById("status").textContent = parts.join(" · ");
@@ -782,8 +878,8 @@ function setStatus() {
 
 function showFatal(err) {
   view().replaceChildren(
-    h("h1", { class: "h-title" }, "Markets"),
-    h("div", { class: "banner" }, "Could not load data yet. The update workflow may not have run. Details: " + err.message));
+    h("h1", { class: "h-title" }, "Search"),
+    callout("The data is not ready yet", h("p", {}, "The app updates itself once a day, and the latest update has not finished. Please check back later. Technical details: " + err.message)));
 }
 
 async function init() {

@@ -328,3 +328,35 @@ button { cursor: pointer; }
   .grid-2 { grid-template-columns: 1fr 1fr; }
   .h-title { font-size: 1.9rem; }
 }
+
+
+/* ---------- beginner-friendly additions ---------- */
+.intro {
+  margin: 12px 0 14px; padding: 12px 14px; border-radius: var(--radius-sm);
+  background: rgba(125, 211, 252, 0.07); border: 1px solid rgba(125, 211, 252, 0.22);
+}
+.intro summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+.intro ol { margin: 10px 0 6px; padding-left: 20px; color: var(--text-2); font-size: .92rem; }
+.intro li { margin: 6px 0; }
+.callout {
+  margin: 14px 0; padding: 14px 16px; border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line);
+}
+.callout h3 { margin: 0 0 6px; font-size: .98rem; }
+.callout p { margin: 6px 0; color: var(--text-2); font-size: .92rem; }
+.hero-type { color: var(--text-2); font-size: .88rem; margin: 10px 0 0; }
+.hero-meta { color: var(--text-3); font-size: .8rem; margin: 8px 0 0; }
+.chart-title { font-size: 1rem; margin: 2px 2px 8px; letter-spacing: -0.01em; text-transform: none; color: var(--text); }
+.range-line { font-size: .95rem; color: var(--text) !important; }
+.keynums { padding: 6px 16px; }
+.keynum { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.keynum:last-child { border-bottom: 0; }
+.keynum-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: .95rem; }
+.keynum-top b { font-variant-numeric: tabular-nums; }
+.keynum p { margin: 4px 0 0; }
+.center { text-align: center; margin-top: 18px; }
+.glossary { margin: 12px 0 0; }
+.glossary dt { font-weight: 700; margin-top: 14px; color: var(--text); }
+.glossary dd { margin: 4px 0 0; color: var(--text-2); font-size: .92rem; }
+.tag { cursor: help; }
+.row .pill { white-space: nowrap; }
