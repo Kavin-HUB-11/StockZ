@@ -142,9 +142,12 @@ def fetch_directory(sources=None) -> tuple[list[dict], dict]:
     errors: dict[str, str] = {}
     for name, (url, parser) in sources.items():
         try:
-            parsed = parser(_get(url))
+            text = _get(url)
+            parsed = parser(text)
             if not parsed:
-                raise ValueError("no rows parsed")
+                # Show what came back, so a blocked page or a changed format is easy to spot in the log.
+                sample = " ".join(text[:120].split())
+                raise ValueError(f"no rows parsed (received {len(text)} characters, starting: {sample!r})")
             rows.extend(parsed)
             log.info("directory %s: %d rows", name, len(parsed))
         except Exception as exc:

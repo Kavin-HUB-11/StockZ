@@ -155,3 +155,15 @@ def test_build_keeps_previous_file_when_directory_empty(tmp_path):
         universe._get = original_get
     assert result["ok"] is False
     assert json.loads((tmp_path / "universe.json").read_text())["rows"][0]["s"] == "OLD"
+
+
+def test_empty_source_reports_what_was_received():
+    original_get = universe._get
+    universe._get = lambda url: "<html>Access denied</html>"
+    try:
+        rows, errors = universe.fetch_directory({"amfi": ("u", universe.parse_amfi)})
+    finally:
+        universe._get = original_get
+    assert rows == []
+    assert "amfi" in errors
+    assert "Access denied" in errors["amfi"]
