@@ -1,0 +1,17 @@
+{
+  "benchmarks": {
+    "US": "SPY",
+    "IN": "NIFTY50"
+  },
+  "items": [
+    {"id": "AAPL", "name": "Apple", "market": "US", "type": "stock", "symbol": "AAPL"},
+    {"id": "MSFT", "name": "Microsoft", "market": "US", "type": "stock", "symbol": "MSFT"},
+    {"id": "SPY", "name": "S&P 500 ETF (benchmark)", "market": "US", "type": "etf", "symbol": "SPY", "role": "benchmark"},
+
+    {"id": "RELIANCE", "name": "Reliance Industries", "market": "IN", "type": "stock", "symbol": "RELIANCE.NS"},
+    {"id": "TCS", "name": "Tata Consultancy Services", "market": "IN", "type": "stock", "symbol": "TCS.NS"},
+    {"id": "NIFTY50", "name": "Nifty 50 (benchmark)", "market": "IN", "type": "index", "symbol": "^NSEI", "role": "benchmark"},
+
+    {"id": "INDEX_FUND_EXAMPLE", "name": "Example Nifty 50 index fund", "market": "IN", "type": "mutual_fund", "scheme_code": "REPLACE_WITH_AMFI_CODE", "enabled": false}
+  ]
+}
