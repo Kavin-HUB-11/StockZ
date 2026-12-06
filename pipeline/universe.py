@@ -197,7 +197,12 @@ def fetch_snapshots(symbols: list[str], downloader=download_batch, sleep: float 
     errors: dict[str, str] = {}
     batches = [symbols[i:i + BATCH_SIZE] for i in range(0, len(symbols), BATCH_SIZE)]
     started = time.monotonic()
+    empty_streak = 0
     for n, batch in enumerate(batches, 1):
+        if empty_streak >= 3:
+            errors["yahoo"] = "stopped: three batches in a row returned no data (Yahoo is refusing requests)"
+            log.warning("stopping trend downloads: three empty batches in a row")
+            break
         if time.monotonic() - started > budget_seconds:
             errors["time budget"] = f"stopped after {n - 1} of {len(batches)} batches; the rest keep their previous values"
             log.warning("trend time budget reached after %d of %d batches", n - 1, len(batches))
@@ -214,6 +219,7 @@ def fetch_snapshots(symbols: list[str], downloader=download_batch, sleep: float 
                 got = {}
                 log.warning("batch %d failed: %s", n, exc2)
         prices.update(got)
+        empty_streak = 0 if got else empty_streak + 1
         log.info("trend batch %d/%d: %d of %d symbols with data, %.1fs, %.0f min elapsed",
                  n, len(batches), len(got), len(batch), time.monotonic() - t0,
                  (time.monotonic() - started) / 60)
@@ -284,7 +290,8 @@ def build(out_dir: pathlib.Path, now: dt.datetime, *, sources=None, downloader=d
         return {"ok": False, "errors": errors}
 
     previous = _previous_rows(path)
-    tradable = [r for r in rows if r["yahoo"]]
+    # Preferred shares and other special classes (e.g. "BAC$M") have no Yahoo equivalent, so skip them.
+    tradable = [r for r in rows if r["yahoo"] and "$" not in r["yahoo"]]
     prices, price_errors = fetch_snapshots([r["yahoo"] for r in tradable], downloader, sleep)
 
     out_rows: list[dict] = []

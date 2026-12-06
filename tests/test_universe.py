@@ -1,3 +1,5 @@
+import pathlib
+import tempfile
 """Offline tests for the full-market directory. Fixtures mirror the real file formats."""
 import datetime as dt
 import json
@@ -181,3 +183,38 @@ def test_trend_time_budget_stops_early_and_records_it():
     assert calls == []  # budget already spent: no downloads at all
     assert "time budget" in errors
     assert prices == {}
+
+
+def test_stops_after_three_empty_batches():
+    calls = []
+
+    def refused(batch):
+        calls.append(len(batch))
+        return {}
+
+    symbols = [f"S{i}" for i in range(2000)]  # 20 batches
+    prices, errors = universe.fetch_snapshots(symbols, downloader=refused, sleep=0)
+    assert len(calls) == 3
+    assert "yahoo" in errors
+    assert prices == {}
+
+
+def test_special_share_classes_are_skipped():
+    rows = universe.parse_other_listed(
+        "ACT Symbol|Security Name|Exchange|CQS Symbol|ETF|Round Lot Size|Test Issue|NASDAQ Symbol\n"
+        "BAC$M|Bank of America Pref|N|BAC$M|N|100|N|BAC$M\n"
+        "IBM|International Business Machines|N|IBM|N|100|N|IBM\n")
+    seen = []
+
+    def record(batch):
+        seen.extend(batch)
+        return {}
+
+    original_get = universe._get
+    universe._get = lambda url: ""
+    try:
+        universe.build(pathlib.Path(tempfile.mkdtemp()), dt.datetime.now(dt.timezone.utc),
+                       sources={"other": ("n", lambda _t: rows)}, downloader=record, sleep=0)
+    finally:
+        universe._get = original_get
+    assert "BAC$M" not in seen and "IBM" in seen
