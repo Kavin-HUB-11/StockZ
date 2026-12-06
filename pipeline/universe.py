@@ -32,6 +32,7 @@ NSE_EQUITY_URL = "https://archives.nseindia.com/content/equities/EQUITY_L.csv"
 AMFI_NAV_URL = "https://portal.amfiindia.com/spages/NAVAll.txt"
 TIMEOUT = 60
 BATCH_SIZE = 100
+TREND_TIME_BUDGET_SECONDS = 70 * 60  # stop trend downloads after this; the job must finish within 120 minutes
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; trend-tracker/1.0)"}  # NSE rejects bare clients
 
 log = logging.getLogger("universe")
@@ -169,7 +170,7 @@ def download_batch(symbols: list[str]) -> dict[str, pd.Series]:
 
     df = yf.download(
         symbols, period="1y", interval="1d", auto_adjust=True,
-        group_by="ticker", threads=True, progress=False,
+        group_by="ticker", threads=True, progress=False, timeout=30,
     )
     out: dict[str, pd.Series] = {}
     if df is None or df.empty:
@@ -190,20 +191,32 @@ def download_batch(symbols: list[str]) -> dict[str, pd.Series]:
     return out
 
 
-def fetch_snapshots(symbols: list[str], downloader=download_batch, sleep: float = 1.5):
+def fetch_snapshots(symbols: list[str], downloader=download_batch, sleep: float = 1.5,
+                    budget_seconds: float = TREND_TIME_BUDGET_SECONDS):
     prices: dict[str, pd.Series] = {}
     errors: dict[str, str] = {}
     batches = [symbols[i:i + BATCH_SIZE] for i in range(0, len(symbols), BATCH_SIZE)]
+    started = time.monotonic()
     for n, batch in enumerate(batches, 1):
+        if time.monotonic() - started > budget_seconds:
+            errors["time budget"] = f"stopped after {n - 1} of {len(batches)} batches; the rest keep their previous values"
+            log.warning("trend time budget reached after %d of %d batches", n - 1, len(batches))
+            break
+        t0 = time.monotonic()
         try:
-            prices.update(downloader(batch))
-        except Exception as exc:  # retry once, then keep going
+            got = downloader(batch)
+        except Exception:  # retry once, then keep going
             time.sleep(sleep * 3)
             try:
-                prices.update(downloader(batch))
+                got = downloader(batch)
             except Exception as exc2:
                 errors[f"batch {n}"] = str(exc2)
+                got = {}
                 log.warning("batch %d failed: %s", n, exc2)
+        prices.update(got)
+        log.info("trend batch %d/%d: %d of %d symbols with data, %.1fs, %.0f min elapsed",
+                 n, len(batches), len(got), len(batch), time.monotonic() - t0,
+                 (time.monotonic() - started) / 60)
         if sleep and n < len(batches):
             time.sleep(sleep)
     return prices, errors

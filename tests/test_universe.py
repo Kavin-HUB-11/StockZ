@@ -167,3 +167,17 @@ def test_empty_source_reports_what_was_received():
     assert rows == []
     assert "amfi" in errors
     assert "Access denied" in errors["amfi"]
+
+
+def test_trend_time_budget_stops_early_and_records_it():
+    calls = []
+
+    def fake(batch):
+        calls.append(len(batch))
+        return {}
+
+    symbols = [f"S{i}" for i in range(500)]
+    prices, errors = universe.fetch_snapshots(symbols, downloader=fake, sleep=0, budget_seconds=-1)
+    assert calls == []  # budget already spent: no downloads at all
+    assert "time budget" in errors
+    assert prices == {}
