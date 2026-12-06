@@ -6,7 +6,9 @@ It is a learning tool, not investment advice.
 
 ## What you get
 
-- **Watchlist** for US and India, with last price, day change, 1-month and year-to-date returns, sorted by name, day, 1M or YTD.
+- **Search every market.** One search box covers every listed US stock and ETF (Nasdaq and NYSE), every NSE equity, and every AMFI mutual fund scheme, thousands of listings, updated daily. Results rank exact symbol matches first, then name matches. Filter by US, India or Funds, and sort by 1D, 1W, 1M or YTD.
+- **Trends for everything.** Each listing shows its last price, 1-day, 1-week, 1-month, year-to-date and 1-year return. Mutual funds show their latest NAV. Movers today lists the biggest gainers and losers.
+- **Watchlist** for your tracked holdings, with sparklines, the detail view, forecasts and lessons.
 - **Detail view** per holding: price chart with 50-day and 200-day averages, a 1M / 3M / 1Y / 2Y range toggle, and key numbers (returns, volatility, drawdown, correlation with the benchmark).
 - **Learn tab**: lessons generated from each item's own numbers, such as how bumpy it is, why losses and recoveries are not symmetric, and how closely it tracks the market.
 - **Forecasts tab**: a 1-month and 3-month range for each item, plus a backtest showing how often that range held in the past. It also compares a "flat" guess (tomorrow equals today) against a "trend" guess. A scorecard grades every stored forecast once its date passes.
@@ -60,6 +62,10 @@ GitHub Pages sites are public. Everything in `docs/data/` is visible to anyone w
 
 ## Honest limits
 
+- **Full charts are for tracked holdings.** Every listing has trend numbers, but a 1-year daily chart, forecast and lessons are computed only for items in `config/watchlist.json`. Charting all 15,000 listings daily would make the repo and the job far too heavy for a free setup. To track any listing, the app shows the exact snippet to add.
+- **Mutual funds show the latest NAV only.** Trends for funds would need one history request per scheme, which is too slow for the free job. Tracked funds (via `scheme_code`) still get full history.
+- **The first full run takes longer.** Fetching trends for every stock and ETF symbol (several thousand) typically takes 10 to 25 minutes in batches. The job has a 120-minute limit.
+
 - **Free data is not guaranteed.** Yahoo's unofficial endpoints can change or rate-limit, and Yahoo's terms restrict some uses. Check the current terms for your use. If a source fails, the app keeps the last good data and marks it stale.
 - **Delays.** Data is end-of-day, not live. Each run reads closing values, so the app is up to one run behind the market.
 - **Forecasts are not predictions.** A volatility band describes how much the past suggests a price could move. The backtests show how often that band held and whether the trend guess beat the flat guess. In practice the flat guess is hard to beat, which is the main lesson the scorecard teaches.
@@ -81,6 +87,7 @@ pipeline/metrics.py          returns, volatility, drawdown, averages, correlatio
 pipeline/forecast.py         volatility bands, flat and trend guesses, backtests
 pipeline/lessons.py          plain-English lessons from each item's numbers
 pipeline/scorecard.py        stores, grades and summarises past forecasts
+pipeline/universe.py         full market directory and batch trends for search
 pipeline/run.py              entry point: fetch, compute, write JSON
 tests/test_pipeline.py       offline tests with synthetic data
 docs/                        the static site and PWA (served by GitHub Pages)

@@ -1,16 +1,8 @@
-// Service worker: caches the app shell for offline opening, and serves data
-// network-first so you always see the latest update when online.
-// Bump SHELL_VERSION whenever you change any file in this folder.
-const SHELL_VERSION = "v1";
+// Service worker: caches the app shell for offline opening; serves data network-first.
+// Bump SHELL_VERSION whenever any file in docs/ changes, so phones pick up the new version.
+const SHELL_VERSION = "v2";
 const SHELL_CACHE = "trend-tracker-shell-" + SHELL_VERSION;
-const SHELL_FILES = [
-  "./",
-  "index.html",
-  "app.js",
-  "style.css",
-  "manifest.webmanifest",
-  "icon.svg",
-];
+const SHELL_FILES = ["./", "index.html", "app.js", "style.css", "manifest.webmanifest", "icon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_FILES)));
@@ -44,7 +36,5 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
-  );
+  event.respondWith(caches.match(event.request).then((cached) => cached || fetch(event.request)));
 });

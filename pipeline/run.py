@@ -20,7 +20,7 @@ import sys
 
 import pandas as pd
 
-from . import forecast, lessons, metrics, providers, scorecard
+from . import forecast, lessons, metrics, providers, scorecard, universe
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "config" / "watchlist.json"
@@ -96,6 +96,7 @@ def build_payload(item: dict, name: str, close: pd.Series, bench_id, bench_close
     return {
         "id": item["id"],
         "name": name,
+        "symbol": item.get("symbol") or item.get("scheme_code"),
         "market": item["market"],
         "type": item["type"],
         "role": item.get("role", "holding"),
@@ -117,6 +118,7 @@ def index_row(payload: dict, stale: bool) -> dict:
     return {
         "id": payload["id"],
         "name": payload["name"],
+        "symbol": payload.get("symbol"),
         "market": payload["market"],
         "type": payload["type"],
         "role": payload.get("role", "holding"),
@@ -139,7 +141,8 @@ def _load_previous(path: pathlib.Path):
         return None
 
 
-def run(config_path=CONFIG_PATH, out_dir=DATA_OUT, state_dir=STATE_DIR, now=None) -> int:
+def run(config_path=CONFIG_PATH, out_dir=DATA_OUT, state_dir=STATE_DIR, now=None,
+        with_universe: bool = True) -> int:
     now = now or dt.datetime.now(dt.timezone.utc)
     cfg = json.loads(pathlib.Path(config_path).read_text(encoding="utf-8"))
     validate_config(cfg)
@@ -198,10 +201,14 @@ def run(config_path=CONFIG_PATH, out_dir=DATA_OUT, state_dir=STATE_DIR, now=None
     }
     (out_dir / "index.json").write_text(json.dumps(index, indent=1), encoding="utf-8")
 
+    if with_universe:
+        uni = universe.build(out_dir, now)
+        log.info("search directory: %s", uni)
+
     log.info("done: %d updated, %d failed", len(payloads), len(errors))
     return 0 if payloads else 1
 
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    sys.exit(run())
+    sys.exit(run(with_universe="--skip-universe" not in sys.argv))
