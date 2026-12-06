@@ -252,7 +252,8 @@ def test_run_end_to_end_with_mocked_providers(tmp_path, monkeypatch):
     monkeypatch.setattr(runner.providers, "fetch_yahoo_close", fake_yahoo)
 
     now = dt.datetime(2026, 6, 1, 12, 0, tzinfo=dt.timezone.utc)
-    code = runner.run(config_path=cfg_path, out_dir=out_dir, state_dir=state_dir, now=now)
+    code = runner.run(config_path=cfg_path, out_dir=out_dir, state_dir=state_dir, now=now,
+                      with_universe=False)  # tests never touch the network
     assert code == 0
 
     index = json.loads((out_dir / "index.json").read_text())
@@ -284,7 +285,7 @@ def test_run_keeps_previous_file_as_stale_when_fetch_fails(tmp_path, monkeypatch
 
     monkeypatch.setattr(runner.providers, "fetch_yahoo_close", always_fail)
     code = runner.run(config_path=cfg_path, out_dir=out_dir, state_dir=tmp_path / "data",
-                      now=dt.datetime(2026, 6, 1, tzinfo=dt.timezone.utc))
+                      now=dt.datetime(2026, 6, 1, tzinfo=dt.timezone.utc), with_universe=False)
     assert code == 1  # nothing fresh was produced
     index = json.loads((out_dir / "index.json").read_text())
     assert index["items"][0]["stale"] is True
