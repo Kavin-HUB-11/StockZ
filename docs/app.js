@@ -361,6 +361,17 @@ function universeRow(u) {
         : pill(u.d, "Today " + changeText(u.d))));
 }
 
+// Very cheap or thinly traded stocks, and moves over 50%, are often noise or data errors.
+// They are left out of "Biggest moves" so a beginner is not misled. They can still be searched.
+const MOVER_MIN_PRICE = { US: 5, IN: 50 };
+const MOVER_MAX_MOVE = 0.5;
+
+function isMoverCandidate(r) {
+  if (r.t === "mutual_fund" || !isNum(r.d) || !isNum(r.p)) return false;
+  const floor = MOVER_MIN_PRICE[r.m] ?? 5;
+  return r.p >= floor && Math.abs(r.d) <= MOVER_MAX_MOVE;
+}
+
 function moverRow(u) {
   return h("button", { type: "button", class: "mover-row", onclick: () => openUniverse(u) },
     h("b", {}, u.s), pill(u.d));
@@ -559,11 +570,13 @@ function renderResults() {
   }
 
   if (state.market !== "FUNDS") {
-    const movers = rows.filter((r) => r.t !== "mutual_fund" && isNum(r.d));
+    const movers = rows.filter(isMoverCandidate);
     const up = movers.filter((r) => r.d > 0).sort((a, b) => b.d - a.d).slice(0, 5);
     const down = movers.filter((r) => r.d < 0).sort((a, b) => a.d - b.d).slice(0, 5);
     if (up.length || down.length) {
-      el.append(sectionHead("Biggest moves today", "These are not recommendations"));
+      el.append(sectionHead("Biggest moves today", "Not recommendations"));
+      el.append(h("p", { class: "faint small", style: "margin:0 0 8px" },
+        "Stocks under $5 (or ₹50 in India) and moves over 50% are left out here, because they are often noisy or wrong. You can still search for them."));
       el.append(h("div", { class: "movers" },
         h("div", { class: "card mover" }, h("h3", {}, "Went up most"), ...up.map(moverRow)),
         h("div", { class: "card mover" }, h("h3", {}, "Went down most"), ...down.map(moverRow))));

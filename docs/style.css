@@ -360,3 +360,13 @@ button { cursor: pointer; }
 .glossary dd { margin: 4px 0 0; color: var(--text-2); font-size: .92rem; }
 .tag { cursor: help; }
 .row .pill { white-space: nowrap; }
+
+/* Mover rows are buttons: reset the browser's default grey box. */
+.mover-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  width: 100%; padding: 9px 0; margin: 0;
+  background: none; border: 0; border-top: 1px solid var(--line);
+  color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.mover-row:first-of-type { border-top: 0; }
+.mover-row b { font-weight: 700; font-size: .92rem; }
