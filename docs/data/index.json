@@ -1,9 +1,10 @@
 {
- "updated_at": "2026-12-06T11:16:30+00:00",
+ "updated_at": "2026-12-06T12:16:02+00:00",
  "items": [
   {
    "id": "AAPL",
    "name": "Apple",
+   "symbol": "AAPL",
    "market": "US",
    "type": "stock",
    "role": "holding",
@@ -18,6 +19,7 @@
   {
    "id": "MSFT",
    "name": "Microsoft",
+   "symbol": "MSFT",
    "market": "US",
    "type": "stock",
    "role": "holding",
@@ -26,12 +28,13 @@
    "last_price": 450.0,
    "day_change": -0.0366,
    "return_1m": -0.1887921995187415,
-   "return_ytd": -0.06180538964350368,
+   "return_ytd": -0.061805329950498145,
    "stale": false
   },
   {
    "id": "SPY",
    "name": "S&P 500 ETF (benchmark)",
+   "symbol": "SPY",
    "market": "US",
    "type": "etf",
    "role": "benchmark",
@@ -46,6 +49,7 @@
   {
    "id": "RELIANCE",
    "name": "Reliance Industries",
+   "symbol": "RELIANCE.NS",
    "market": "IN",
    "type": "stock",
    "role": "holding",
@@ -60,6 +64,7 @@
   {
    "id": "TCS",
    "name": "Tata Consultancy Services",
+   "symbol": "TCS.NS",
    "market": "IN",
    "type": "stock",
    "role": "holding",
@@ -68,12 +73,13 @@
    "last_price": 2546.0,
    "day_change": 0.0184,
    "return_1m": 0.018766716222265112,
-   "return_ytd": -0.17164159661222234,
+   "return_ytd": -0.17164166241105416,
    "stale": false
   },
   {
    "id": "NIFTY50",
    "name": "Nifty 50 (benchmark)",
+   "symbol": "^NSEI",
    "market": "IN",
    "type": "index",
    "role": "benchmark",
