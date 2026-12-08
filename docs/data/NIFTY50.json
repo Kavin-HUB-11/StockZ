@@ -7,46 +7,46 @@
  "role": "benchmark",
  "currency": "INR",
  "benchmark": "NIFTY50",
- "updated_at": "2026-12-08T08:29:48+00:00",
- "last_date": "2026-12-08",
- "last_price": 25983.5508,
- "day_change": 0.0024,
+ "updated_at": "2026-12-08T22:36:00+00:00",
+ "last_date": "2026-12-07",
+ "last_price": 25921.1992,
+ "day_change": 0.0087,
  "metrics": {
-  "return_1w": 0.0034874255356125428,
-  "return_1m": 0.058971136787925094,
-  "return_3m": 0.08838695838064092,
-  "return_1y": -0.008849709164452602,
-  "return_ytd": -0.005589401686530215,
-  "volatility_1y": 0.1469603249834869,
+  "return_1w": -0.008770429518618283,
+  "return_1m": 0.08182598271071151,
+  "return_3m": 0.08391370345366833,
+  "return_1y": -0.010841377661395701,
+  "return_ytd": -0.007975644240267199,
+  "volatility_1y": 0.1469405896252562,
   "max_drawdown": -0.1556010444341479,
-  "current_drawdown": -0.013103645653208318,
-  "recovery_gain_needed": 0.01327763102527757,
-  "sma50": 24016.622890625,
-  "sma200": 24004.76822265625,
+  "current_drawdown": -0.015471856612407908,
+  "recovery_gain_needed": 0.015714996789397917,
+  "sma50": 23965.887890625,
+  "sma200": 24003.88646484375,
   "correlation_1y": null
  },
  "forecast": {
   "method": "Band = last close x exp(+/- z x daily volatility x sqrt(horizon)), using the last 60 trading days of volatility and zero drift. The trend guess adds the last 60 days' average daily move.",
   "confidence": 0.8,
-  "drift_per_day": 0.0015788466137399777,
+  "drift_per_day": 0.0014375328973544655,
   "bands": [
    {
     "horizon_days": 21,
     "confidence": 0.8,
-    "point": 25983.55078125,
-    "low": 24505.16508110453,
-    "high": 27551.12683253821,
+    "point": 25921.19921875,
+    "low": 24439.45970305632,
+    "high": 27492.775090036008,
     "label": "1M",
-    "trend_point": 26859.49673802975
+    "trend_point": 26715.644427109688
    },
    {
     "horizon_days": 63,
     "confidence": 0.8,
-    "point": 25983.55078125,
-    "low": 23476.51486328524,
-    "high": 28758.310811186537,
+    "point": 25921.19921875,
+    "low": 23408.72865198266,
+    "high": 28703.334509420984,
     "label": "3M",
-    "trend_point": 28700.97264360115
+    "trend_point": 28378.326689913512
    }
   ],
   "backtests": {
@@ -58,17 +58,17 @@
     "flat_error": 0.02945109804192891,
     "trend_error": 0.036392874234534696,
     "trend_beats_flat": false,
-    "avg_band_width": 0.09074700804852923
+    "avg_band_width": 0.09074700804852912
    },
    "3M": {
-    "windows": 63,
+    "windows": 62,
     "horizon_days": 63,
     "target_coverage": 0.8,
-    "actual_coverage": 0.7777777777777778,
-    "flat_error": 0.04174427532225676,
-    "trend_error": 0.07504627146837575,
+    "actual_coverage": 0.7903225806451613,
+    "flat_error": 0.04106412325562109,
+    "trend_error": 0.07539351072155233,
     "trend_beats_flat": false,
-    "avg_band_width": 0.16018012044346377
+    "avg_band_width": 0.16057376654173167
    }
   }
  },
@@ -79,11 +79,11 @@
   },
   {
    "title": "Losses and recoveries are not symmetric",
-   "text": "Nifty 50 (benchmark) is 1.3% below its peak, so it needs a gain of 1.3% to get back there. Falls and recoveries are not symmetric: a 20% fall needs a 25% gain, and a 50% fall needs a 100% gain."
+   "text": "Nifty 50 (benchmark) is 1.5% below its peak, so it needs a gain of 1.6% to get back there. Falls and recoveries are not symmetric: a 20% fall needs a 25% gain, and a 50% fall needs a 100% gain."
   },
   {
    "title": "Moving averages",
-   "text": "The 50-day average is above the 200-day average. Traders use this as a rough trend signal. It describes the past; it does not predict the future, and it has often failed on its own."
+   "text": "The 50-day average is below the 200-day average. Traders use this as a rough trend signal. It describes the past; it does not predict the future, and it has often failed on its own."
   },
   {
    "title": "How well did a 1-month band hold?",
@@ -3052,12 +3052,6 @@
    "c": 25921.1992,
    "s50": 23965.8879,
    "s200": 24003.8865
-  },
-  {
-   "d": "2026-12-08",
-   "c": 25983.5508,
-   "s50": 24016.6229,
-   "s200": 24004.7682
   }
  ]
 }
