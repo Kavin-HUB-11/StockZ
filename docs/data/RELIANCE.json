@@ -7,7 +7,7 @@
  "role": "holding",
  "currency": "INR",
  "benchmark": "NIFTY50",
- "updated_at": "2026-12-06T12:41:30+00:00",
+ "updated_at": "2026-12-08T00:44:10+00:00",
  "last_date": "2026-12-04",
  "last_price": 1341.6,
  "day_change": 0.0044,
@@ -54,21 +54,21 @@
     "windows": 71,
     "horizon_days": 21,
     "target_coverage": 0.8,
-    "actual_coverage": 0.8028169014084507,
-    "flat_error": 0.044860277475698145,
-    "trend_error": 0.05295843766512531,
+    "actual_coverage": 0.7605633802816901,
+    "flat_error": 0.04616351287836348,
+    "trend_error": 0.05608158336295823,
     "trend_beats_flat": false,
-    "avg_band_width": 0.14927170750562993
+    "avg_band_width": 0.14894309815136933
    },
    "3M": {
-    "windows": 63,
+    "windows": 62,
     "horizon_days": 63,
     "target_coverage": 0.8,
-    "actual_coverage": 0.8888888888888888,
-    "flat_error": 0.06775851248891378,
-    "trend_error": 0.1222009703465793,
+    "actual_coverage": 0.8387096774193549,
+    "flat_error": 0.06588272548421406,
+    "trend_error": 0.11701330234168125,
     "trend_beats_flat": false,
-    "avg_band_width": 0.26021222447548764
+    "avg_band_width": 0.25932340646609103
    }
   }
  },
@@ -91,32 +91,14 @@
   },
   {
    "title": "How well did a 1-month band hold?",
-   "text": "In 71 past one-month windows for Reliance Industries, the band contained the actual price 80% of the time. The target was 80%. The gap shows how well the past predicted the next move."
+   "text": "In 71 past one-month windows for Reliance Industries, the band contained the actual price 76% of the time. The target was 80%. The gap shows how well the past predicted the next move."
   },
   {
    "title": "Did a simple trend beat 'no change'?",
-   "text": "Over those same windows, the flat guess (today's price) was closer on average. Flat error 4.5%, trend error 5.3%. A single result like this is weak evidence. Check it across more stocks and periods."
+   "text": "Over those same windows, the flat guess (today's price) was closer on average. Flat error 4.6%, trend error 5.6%. A single result like this is weak evidence. Check it across more stocks and periods."
   }
  ],
  "history": [
-  {
-   "d": "2024-12-04",
-   "c": 1297.7427,
-   "s50": null,
-   "s200": null
-  },
-  {
-   "d": "2024-12-05",
-   "c": 1310.7306,
-   "s50": null,
-   "s200": null
-  },
-  {
-   "d": "2024-12-06",
-   "c": 1300.3206,
-   "s50": null,
-   "s200": null
-  },
   {
    "d": "2024-12-09",
    "c": 1284.0609,
@@ -396,19 +378,19 @@
   {
    "d": "2025-02-11",
    "c": 1224.2772,
-   "s50": 1244.7891,
+   "s50": null,
    "s200": null
   },
   {
    "d": "2025-02-12",
    "c": 1206.1339,
-   "s50": 1242.9569,
+   "s50": null,
    "s200": null
   },
   {
    "d": "2025-02-13",
    "c": 1205.6876,
-   "s50": 1240.856,
+   "s50": null,
    "s200": null
   },
   {
@@ -1297,19 +1279,19 @@
    "d": "2025-09-22",
    "c": 1384.2,
    "s50": 1394.7591,
-   "s200": 1328.6043
+   "s200": null
   },
   {
    "d": "2025-09-23",
    "c": 1383.4038,
    "s50": 1392.7792,
-   "s200": 1329.0326
+   "s200": null
   },
   {
    "d": "2025-09-24",
    "c": 1376.635,
    "s50": 1390.8919,
-   "s200": 1329.3621
+   "s200": null
   },
   {
    "d": "2025-09-25",
