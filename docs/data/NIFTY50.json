@@ -7,46 +7,46 @@
  "role": "benchmark",
  "currency": "INR",
  "benchmark": "NIFTY50",
- "updated_at": "2026-12-08T22:36:00+00:00",
- "last_date": "2026-12-07",
- "last_price": 25921.1992,
- "day_change": 0.0087,
+ "updated_at": "2026-12-09T07:51:47+00:00",
+ "last_date": "2026-12-09",
+ "last_price": 25883.3008,
+ "day_change": -0.002,
  "metrics": {
-  "return_1w": -0.008770429518618283,
-  "return_1m": 0.08182598271071151,
-  "return_3m": 0.08391370345366833,
-  "return_1y": -0.010841377661395701,
-  "return_ytd": -0.007975644240267199,
-  "volatility_1y": 0.1469405896252562,
+  "return_1w": 0.00830934091351776,
+  "return_1m": 0.034076678319967746,
+  "return_3m": 0.08308756187466404,
+  "return_1y": -0.012198948859972969,
+  "return_ytd": -0.00942604677480896,
+  "volatility_1y": 0.1469536497178739,
   "max_drawdown": -0.1556010444341479,
-  "current_drawdown": -0.015471856612407908,
-  "recovery_gain_needed": 0.015714996789397917,
-  "sma50": 23965.887890625,
-  "sma200": 24003.88646484375,
+  "current_drawdown": -0.016911299208959396,
+  "recovery_gain_needed": 0.017202210945311158,
+  "sma50": 24072.062890625,
+  "sma200": 24006.58822265625,
   "correlation_1y": null
  },
  "forecast": {
   "method": "Band = last close x exp(+/- z x daily volatility x sqrt(horizon)), using the last 60 trading days of volatility and zero drift. The trend guess adds the last 60 days' average daily move.",
   "confidence": 0.8,
-  "drift_per_day": 0.0014375328973544655,
+  "drift_per_day": 0.0016586122053711646,
   "bands": [
    {
     "horizon_days": 21,
     "confidence": 0.8,
-    "point": 25921.19921875,
-    "low": 24439.45970305632,
-    "high": 27492.775090036008,
+    "point": 25883.30078125,
+    "low": 24421.844663701777,
+    "high": 27432.21360049012,
     "label": "1M",
-    "trend_point": 26715.644427109688
+    "trend_point": 26800.72286136622
    },
    {
     "horizon_days": 63,
     "confidence": 0.8,
-    "point": 25921.19921875,
-    "low": 23408.72865198266,
-    "high": 28703.334509420984,
+    "point": 25883.30078125,
+    "low": 23404.567909546757,
+    "high": 28624.55149447067,
     "label": "3M",
-    "trend_point": 28378.326689913512
+    "trend_point": 28734.272446423925
    }
   ],
   "backtests": {
@@ -61,14 +61,14 @@
     "avg_band_width": 0.09074700804852912
    },
    "3M": {
-    "windows": 62,
+    "windows": 63,
     "horizon_days": 63,
     "target_coverage": 0.8,
-    "actual_coverage": 0.7903225806451613,
-    "flat_error": 0.04106412325562109,
-    "trend_error": 0.07539351072155233,
+    "actual_coverage": 0.7777777777777778,
+    "flat_error": 0.04174427532225676,
+    "trend_error": 0.07504627146837568,
     "trend_beats_flat": false,
-    "avg_band_width": 0.16057376654173167
+    "avg_band_width": 0.16018012044346358
    }
   }
  },
@@ -79,11 +79,11 @@
   },
   {
    "title": "Losses and recoveries are not symmetric",
-   "text": "Nifty 50 (benchmark) is 1.5% below its peak, so it needs a gain of 1.6% to get back there. Falls and recoveries are not symmetric: a 20% fall needs a 25% gain, and a 50% fall needs a 100% gain."
+   "text": "Nifty 50 (benchmark) is 1.7% below its peak, so it needs a gain of 1.7% to get back there. Falls and recoveries are not symmetric: a 20% fall needs a 25% gain, and a 50% fall needs a 100% gain."
   },
   {
    "title": "Moving averages",
-   "text": "The 50-day average is below the 200-day average. Traders use this as a rough trend signal. It describes the past; it does not predict the future, and it has often failed on its own."
+   "text": "The 50-day average is above the 200-day average. Traders use this as a rough trend signal. It describes the past; it does not predict the future, and it has often failed on its own."
   },
   {
    "title": "How well did a 1-month band hold?",
@@ -3052,6 +3052,18 @@
    "c": 25921.1992,
    "s50": 23965.8879,
    "s200": 24003.8865
+  },
+  {
+   "d": "2026-12-08",
+   "c": 25935.3496,
+   "s50": 24015.6589,
+   "s200": 24004.5272
+  },
+  {
+   "d": "2026-12-09",
+   "c": 25883.3008,
+   "s50": 24072.0629,
+   "s200": 24006.5882
   }
  ]
 }
