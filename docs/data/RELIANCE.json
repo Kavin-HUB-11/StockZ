@@ -7,46 +7,46 @@
  "role": "holding",
  "currency": "INR",
  "benchmark": "NIFTY50",
- "updated_at": "2026-12-09T07:51:47+00:00",
- "last_date": "2026-12-09",
- "last_price": 1304.8,
- "day_change": -0.0168,
+ "updated_at": "2026-12-10T01:41:58+00:00",
+ "last_date": "2026-12-08",
+ "last_price": 1327.1,
+ "day_change": -0.0089,
  "metrics": {
-  "return_1w": -0.0328366522566812,
-  "return_1m": -0.011515114524147774,
-  "return_3m": -0.013010553080087028,
-  "return_1y": -0.16299540360610743,
-  "return_ytd": -0.1652872864883944,
-  "volatility_1y": 0.24035510173047128,
+  "return_1w": -0.030677087684575555,
+  "return_1m": 0.010430905220964126,
+  "return_3m": 0.018886737494001826,
+  "return_1y": -0.14945076077335206,
+  "return_ytd": -0.15102147434971347,
+  "volatility_1y": 0.23980155917842222,
   "max_drawdown": -0.2693876328173659,
-  "current_drawdown": -0.17676765770782998,
-  "recovery_gain_needed": 0.21472389825653138,
-  "sma50": 1269.87599609375,
-  "sma200": 1315.6209747314454,
-  "correlation_1y": 0.5734764241304037
+  "current_drawdown": -0.162698052978534,
+  "recovery_gain_needed": 0.1943122831104116,
+  "sma50": 1268.163994140625,
+  "sma200": 1316.1623071289061,
+  "correlation_1y": 0.573844575774525
  },
  "forecast": {
   "method": "Band = last close x exp(+/- z x daily volatility x sqrt(horizon)), using the last 60 trading days of volatility and zero drift. The trend guess adds the last 60 days' average daily move.",
   "confidence": 0.8,
-  "drift_per_day": 0.0003328547858313898,
+  "drift_per_day": 0.00040937668529741347,
   "bands": [
    {
     "horizon_days": 21,
     "confidence": 0.8,
-    "point": 1304.800048828125,
-    "low": 1165.3224066557407,
-    "high": 1460.9717943274993,
+    "point": 1327.0999755859375,
+    "low": 1185.6620015338403,
+    "high": 1485.4101277782486,
     "label": "1M",
-    "trend_point": 1313.9524868642695
+    "trend_point": 1338.5581168937863
    },
    {
     "horizon_days": 63,
     "confidence": 0.8,
-    "point": 1304.800048828125,
-    "low": 1072.7634387808357,
-    "high": 1587.025718695934,
+    "point": 1327.0999755859375,
+    "low": 1091.7729494445557,
+    "high": 1613.150743564595,
     "label": "3M",
-    "trend_point": 1332.4504108640645
+    "trend_point": 1361.772041404788
    }
   ],
   "backtests": {
@@ -79,7 +79,7 @@
   },
   {
    "title": "Losses and recoveries are not symmetric",
-   "text": "Reliance Industries is 17.7% below its peak, so it needs a gain of 21.5% to get back there. Falls and recoveries are not symmetric: a 20% fall needs a 25% gain, and a 50% fall needs a 100% gain."
+   "text": "Reliance Industries is 16.3% below its peak, so it needs a gain of 19.4% to get back there. Falls and recoveries are not symmetric: a 20% fall needs a 25% gain, and a 50% fall needs a 100% gain."
   },
   {
    "title": "Moving averages",
@@ -3068,12 +3068,6 @@
    "c": 1327.1,
    "s50": 1268.164,
    "s200": 1316.1623
-  },
-  {
-   "d": "2026-12-09",
-   "c": 1304.8,
-   "s50": 1269.876,
-   "s200": 1315.621
   }
  ]
 }
