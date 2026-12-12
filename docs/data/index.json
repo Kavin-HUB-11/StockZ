@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12T04:28:23+00:00",
+ "updated_at": "2026-12-12T12:26:43+00:00",
  "items": [
   {
    "id": "AAPL",
@@ -54,11 +54,11 @@
    "type": "stock",
    "role": "holding",
    "currency": "INR",
-   "last_date": "2026-12-10",
-   "last_price": 1278.8,
-   "day_change": -0.0348,
-   "return_1m": -0.034430666524724485,
-   "return_ytd": -0.18192012657051537,
+   "last_date": "2026-12-11",
+   "last_price": 1284.7,
+   "day_change": 0.0046,
+   "return_1m": -0.037966206616203535,
+   "return_ytd": -0.17814581379421823,
    "stale": false
   },
   {
@@ -69,11 +69,11 @@
    "type": "stock",
    "role": "holding",
    "currency": "INR",
-   "last_date": "2026-12-10",
-   "last_price": 2670.1001,
-   "day_change": -0.0085,
-   "return_1m": 0.07865403692072315,
-   "return_ytd": -0.13126485542395394,
+   "last_date": "2026-12-11",
+   "last_price": 2646.6001,
+   "day_change": -0.0088,
+   "return_1m": 0.07058775660639305,
+   "return_ytd": -0.13891073952974353,
    "stale": false
   },
   {
