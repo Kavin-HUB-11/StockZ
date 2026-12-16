@@ -7,68 +7,68 @@
  "role": "holding",
  "currency": "USD",
  "benchmark": "SPY",
- "updated_at": "2026-12-16T10:16:24+00:00",
- "last_date": "2026-12-14",
- "last_price": 332.67,
- "day_change": -0.0177,
+ "updated_at": "2026-12-16T20:24:29+00:00",
+ "last_date": "2026-12-16",
+ "last_price": 327.035,
+ "day_change": -0.002,
  "metrics": {
-  "return_1w": -0.04804549429945848,
-  "return_1m": -0.06258451067822834,
-  "return_3m": 0.004776891294084429,
-  "return_1y": 0.200694206330158,
-  "return_ytd": 0.2279444804723374,
-  "volatility_1y": 0.25266518158453916,
-  "max_drawdown": -0.3336051063073737,
-  "current_drawdown": -0.07215371925207681,
-  "recovery_gain_needed": 0.07776473403968898,
-  "sma50": 345.8039855957031,
-  "sma200": 308.8989218139648,
-  "correlation_1y": 0.35427622569543027
+  "return_1w": -0.07163535395739629,
+  "return_1m": -0.07297747946672528,
+  "return_3m": -0.02883238575397451,
+  "return_1y": 0.19723608434146822,
+  "return_ytd": 0.20714465223470757,
+  "volatility_1y": 0.25268043722530886,
+  "max_drawdown": -0.3336051656896696,
+  "current_drawdown": -0.08787026310026214,
+  "recovery_gain_needed": 0.09633526848815022,
+  "sma50": 345.5780059814453,
+  "sma200": 309.5368567657471,
+  "correlation_1y": 0.3563487118915255
  },
  "forecast": {
   "method": "Band = last close x exp(+/- z x daily volatility x sqrt(horizon)), using the last 60 trading days of volatility and zero drift. The trend guess adds the last 60 days' average daily move.",
   "confidence": 0.8,
-  "drift_per_day": -0.0001597897153200171,
+  "drift_per_day": -0.0006230545914335473,
   "bands": [
    {
     "horizon_days": 21,
     "confidence": 0.8,
-    "point": 332.6700134277344,
-    "low": 306.99728458441126,
-    "high": 360.48963098753273,
+    "point": 327.0350036621094,
+    "low": 301.65032283768886,
+    "high": 354.5558732182237,
     "label": "1M",
-    "trend_point": 331.55558207589223
+    "trend_point": 322.7839014586076
    },
    {
     "horizon_days": 63,
     "confidence": 0.8,
-    "point": 332.6700134277344,
-    "low": 289.4684562348613,
-    "high": 382.3191627629955,
+    "point": 327.0350036621094,
+    "low": 284.3254964133298,
+    "high": 376.16005236757854,
     "label": "3M",
-    "trend_point": 329.3379067682948
+    "trend_point": 314.4467579607366
    }
   ],
   "backtests": {
    "1M": {
-    "windows": 72,
+    "windows": 73,
     "horizon_days": 21,
     "target_coverage": 0.8,
-    "actual_coverage": 0.8055555555555556,
-    "flat_error": 0.058928923172761785,
-    "trend_error": 0.05999971995293848,
+    "actual_coverage": 0.7945205479452054,
+    "flat_error": 0.059220978117072,
+    "trend_error": 0.06094335412966854,
     "trend_beats_flat": false,
-    "avg_band_width": 0.18980663851262908
+    "avg_band_width": 0.1894400912676386
    },
    "3M": {
     "windows": 64,
     "horizon_days": 63,
     "target_coverage": 0.8,
     "actual_coverage": 0.734375,
-    "flat_error": 0.11609162586451446,
-    "trend_error": 0.1534365476332349,
+    "flat_error": 0.11609163964759409,
+    "trend_error": 0.15343653259800777,
     "trend_beats_flat": false,
-    "avg_band_width": 0.3297857064384157
+    "avg_band_width": 0.3297857414683866
    }
   }
  },
@@ -79,7 +79,7 @@
   },
   {
    "title": "Losses and recoveries are not symmetric",
-   "text": "Apple is 7.2% below its peak, so it needs a gain of 7.8% to get back there. Falls and recoveries are not symmetric: a 20% fall needs a 25% gain, and a 50% fall needs a 100% gain."
+   "text": "Apple is 8.8% below its peak, so it needs a gain of 9.6% to get back there. Falls and recoveries are not symmetric: a 20% fall needs a 25% gain, and a 50% fall needs a 100% gain."
   },
   {
    "title": "Moving averages",
@@ -87,15 +87,15 @@
   },
   {
    "title": "Does it move with the market?",
-   "text": "Over the last year, Apple had a correlation of 0.35 with its benchmark. A value near 1 means they move together. Lower values mean more independent moves, which can help diversification."
+   "text": "Over the last year, Apple had a correlation of 0.36 with its benchmark. A value near 1 means they move together. Lower values mean more independent moves, which can help diversification."
   },
   {
    "title": "How well did a 1-month band hold?",
-   "text": "In 72 past one-month windows for Apple, the band contained the actual price 81% of the time. The target was 80%. The gap shows how well the past predicted the next move."
+   "text": "In 73 past one-month windows for Apple, the band contained the actual price 79% of the time. The target was 80%. The gap shows how well the past predicted the next move."
   },
   {
    "title": "Did a simple trend beat 'no change'?",
-   "text": "Over those same windows, the flat guess (today's price) was closer on average. Flat error 5.9%, trend error 6.0%. A single result like this is weak evidence. Check it across more stocks and periods."
+   "text": "Over those same windows, the flat guess (today's price) was closer on average. Flat error 5.9%, trend error 6.1%. A single result like this is weak evidence. Check it across more stocks and periods."
   }
  ],
  "history": [
@@ -131,7 +131,7 @@
   },
   {
    "d": "2024-12-23",
-   "c": 253.2385,
+   "c": 253.2384,
    "s50": null,
    "s200": null
   },
@@ -269,13 +269,13 @@
   },
   {
    "d": "2025-01-29",
-   "c": 237.4551,
+   "c": 237.455,
    "s50": null,
    "s200": null
   },
   {
    "d": "2025-01-30",
-   "c": 235.6992,
+   "c": 235.6991,
    "s50": null,
    "s200": null
   },
@@ -383,7 +383,7 @@
   },
   {
    "d": "2025-02-26",
-   "c": 238.7093,
+   "c": 238.7092,
    "s50": null,
    "s200": null
   },
@@ -539,13 +539,13 @@
   },
   {
    "d": "2025-04-03",
-   "c": 201.7946,
+   "c": 201.7945,
    "s50": 228.0876,
    "s200": null
   },
   {
    "d": "2025-04-04",
-   "c": 187.0863,
+   "c": 187.0862,
    "s50": 227.3917,
    "s200": null
   },
@@ -575,7 +575,7 @@
   },
   {
    "d": "2025-04-11",
-   "c": 196.7891,
+   "c": 196.7892,
    "s50": 222.9173,
    "s200": null
   },
@@ -623,7 +623,7 @@
   },
   {
    "d": "2025-04-24",
-   "c": 206.9389,
+   "c": 206.939,
    "s50": 218.0094,
    "s200": null
   },
@@ -641,7 +641,7 @@
   },
   {
    "d": "2025-04-29",
-   "c": 209.7594,
+   "c": 209.7595,
    "s50": 216.1747,
    "s200": null
   },
@@ -719,7 +719,7 @@
   },
   {
    "d": "2025-05-16",
-   "c": 210.0842,
+   "c": 210.0843,
    "s50": 207.0696,
    "s200": null
   },
@@ -743,7 +743,7 @@
   },
   {
    "d": "2025-05-22",
-   "c": 200.2393,
+   "c": 200.2394,
    "s50": 205.3971,
    "s200": null
   },
@@ -779,7 +779,7 @@
   },
   {
    "d": "2025-06-02",
-   "c": 200.5774,
+   "c": 200.5775,
    "s50": 203.8234,
    "s200": null
   },
@@ -935,7 +935,7 @@
   },
   {
    "d": "2025-07-10",
-   "c": 211.2278,
+   "c": 211.2279,
    "s50": 202.7585,
    "s200": null
   },
@@ -977,7 +977,7 @@
   },
   {
    "d": "2025-07-21",
-   "c": 211.2975,
+   "c": 211.2974,
    "s50": 203.5258,
    "s200": null
   },
@@ -1019,14 +1019,14 @@
   },
   {
    "d": "2025-07-30",
-   "c": 207.8866,
+   "c": 207.8865,
    "s50": 204.2477,
    "s200": null
   },
   {
    "d": "2025-07-31",
    "c": 206.4148,
-   "s50": 204.2237,
+   "s50": 204.2236,
    "s200": null
   },
   {
@@ -1055,7 +1055,7 @@
   },
   {
    "d": "2025-08-07",
-   "c": 218.8055,
+   "c": 218.8054,
    "s50": 204.9424,
    "s200": null
   },
@@ -1067,7 +1067,7 @@
   },
   {
    "d": "2025-08-11",
-   "c": 226.1721,
+   "c": 226.172,
    "s50": 206.0645,
    "s200": null
   },
@@ -1115,7 +1115,7 @@
   },
   {
    "d": "2025-08-21",
-   "c": 223.9021,
+   "c": 223.9022,
    "s50": 210.5293,
    "s200": null
   },
@@ -1127,7 +1127,7 @@
   },
   {
    "d": "2025-08-25",
-   "c": 226.1521,
+   "c": 226.1522,
    "s50": 211.672,
    "s200": null
   },
@@ -1163,14 +1163,14 @@
   },
   {
    "d": "2025-09-03",
-   "c": 237.4119,
+   "c": 237.412,
    "s50": 215.7428,
    "s200": null
   },
   {
    "d": "2025-09-04",
    "c": 238.7161,
-   "s50": 216.5335,
+   "s50": 216.5334,
    "s200": null
   },
   {
@@ -1217,7 +1217,7 @@
   },
   {
    "d": "2025-09-16",
-   "c": 237.0933,
+   "c": 237.0934,
    "s50": 221.0526,
    "s200": null
   },
@@ -1253,7 +1253,7 @@
   },
   {
    "d": "2025-09-24",
-   "c": 251.1905,
+   "c": 251.1906,
    "s50": 225.5161,
    "s200": null
   },
@@ -1277,7 +1277,7 @@
   },
   {
    "d": "2025-09-30",
-   "c": 253.5002,
+   "c": 253.5003,
    "s50": 229.0704,
    "s200": null
   },
@@ -1344,7 +1344,7 @@
   {
    "d": "2025-10-15",
    "c": 248.2337,
-   "s50": 238.6626,
+   "s50": 238.6625,
    "s200": 220.7758
   },
   {
@@ -1361,7 +1361,7 @@
   },
   {
    "d": "2025-10-20",
-   "c": 261.0764,
+   "c": 261.0765,
    "s50": 240.6557,
    "s200": 220.8079
   },
@@ -1433,7 +1433,7 @@
   },
   {
    "d": "2025-11-05",
-   "c": 268.9414,
+   "c": 268.9415,
    "s50": 249.6359,
    "s200": 222.6586
   },
@@ -1481,8 +1481,8 @@
   },
   {
    "d": "2025-11-17",
-   "c": 266.5314,
-   "s50": 255.4113,
+   "c": 266.5315,
+   "s50": 255.4114,
    "s200": 224.2814
   },
   {
@@ -1493,7 +1493,7 @@
   },
   {
    "d": "2025-11-19",
-   "c": 267.6276,
+   "c": 267.6277,
    "s50": 256.9123,
    "s200": 224.6663
   },
@@ -1535,7 +1535,7 @@
   },
   {
    "d": "2025-12-01",
-   "c": 282.1172,
+   "c": 282.1171,
    "s50": 262.3019,
    "s200": 226.1834
   },
@@ -1596,7 +1596,7 @@
   {
    "d": "2025-12-15",
    "c": 273.1583,
-   "s50": 267.1201,
+   "s50": 267.1202,
    "s200": 227.9943
   },
   {
@@ -1721,7 +1721,7 @@
   },
   {
    "d": "2026-01-15",
-   "c": 257.3136,
+   "c": 257.3135,
    "s50": 270.8356,
    "s200": 232.7754
   },
@@ -1763,7 +1763,7 @@
   },
   {
    "d": "2026-01-27",
-   "c": 257.3733,
+   "c": 257.3734,
    "s50": 268.1335,
    "s200": 234.6355
   },
@@ -1793,7 +1793,7 @@
   },
   {
    "d": "2026-02-03",
-   "c": 268.5444,
+   "c": 268.5445,
    "s50": 267.4333,
    "s200": 236.2776
   },
@@ -1878,7 +1878,7 @@
   {
    "d": "2026-02-24",
    "c": 271.449,
-   "s50": 264.8918,
+   "s50": 264.8919,
    "s200": 240.8503
   },
   {
@@ -1949,7 +1949,7 @@
   },
   {
    "d": "2026-03-12",
-   "c": 255.1105,
+   "c": 255.1106,
    "s50": 262.3667,
    "s200": 244.3227
   },
@@ -2105,7 +2105,7 @@
   },
   {
    "d": "2026-04-20",
-   "c": 272.3567,
+   "c": 272.3566,
    "s50": 259.8405,
    "s200": 251.4939
   },
@@ -2159,7 +2159,7 @@
   },
   {
    "d": "2026-05-01",
-   "c": 279.4286,
+   "c": 279.4287,
    "s50": 260.5553,
    "s200": 254.2541
   },
@@ -2177,7 +2177,7 @@
   },
   {
    "d": "2026-05-06",
-   "c": 286.7799,
+   "c": 286.78,
    "s50": 261.4654,
    "s200": 255.3352
   },
@@ -2238,7 +2238,7 @@
   {
    "d": "2026-05-20",
    "c": 301.7603,
-   "s50": 267.9687,
+   "s50": 267.9688,
    "s200": 259.6708
   },
   {
@@ -2287,7 +2287,7 @@
    "d": "2026-06-02",
    "c": 314.6893,
    "s50": 277.1598,
-   "s200": 263.1481
+   "s200": 263.1482
   },
   {
    "d": "2026-06-03",
@@ -2305,7 +2305,7 @@
    "d": "2026-06-05",
    "c": 306.842,
    "s50": 280.6297,
-   "s200": 264.3349
+   "s200": 264.335
   },
   {
    "d": "2026-06-08",
@@ -3098,6 +3098,18 @@
    "c": 332.67,
    "s50": 345.804,
    "s200": 308.8989
+  },
+  {
+   "d": "2026-12-15",
+   "c": 327.68,
+   "s50": 345.7048,
+   "s200": 309.2171
+  },
+  {
+   "d": "2026-12-16",
+   "c": 327.035,
+   "s50": 345.578,
+   "s200": 309.5369
   }
  ]
 }
