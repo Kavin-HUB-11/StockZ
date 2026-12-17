@@ -7,46 +7,46 @@
  "role": "benchmark",
  "currency": "INR",
  "benchmark": "NIFTY50",
- "updated_at": "2026-12-17T03:26:50+00:00",
- "last_date": "2026-12-16",
- "last_price": 25666.6992,
- "day_change": -0.009,
+ "updated_at": "2026-12-17T17:18:46+00:00",
+ "last_date": "2026-12-17",
+ "last_price": 25660.25,
+ "day_change": -0.0003,
  "metrics": {
-  "return_1w": -0.011425736474229176,
-  "return_1m": 0.014851058877478396,
-  "return_3m": 0.09695657541632285,
-  "return_1y": -0.019848051778927234,
-  "return_ytd": -0.017715556210012418,
-  "volatility_1y": 0.14749389157167775,
+  "return_1w": -0.00230172964617148,
+  "return_1m": 0.010747441848191652,
+  "return_3m": 0.10993963447484578,
+  "return_1y": -0.011567581280551686,
+  "return_ytd": -0.017962372802934334,
+  "volatility_1y": 0.1472420117564257,
   "max_drawdown": -0.1556010444341479,
-  "current_drawdown": -0.025138169130499266,
-  "recovery_gain_needed": 0.025786391809060838,
-  "sma50": 24382.877890625,
-  "sma200": 24011.423212890626,
+  "current_drawdown": -0.025383120658731162,
+  "recovery_gain_needed": 0.026044203826930623,
+  "sma50": 24444.967890625,
+  "sma200": 24011.159462890624,
   "correlation_1y": null
  },
  "forecast": {
   "method": "Band = last close x exp(+/- z x daily volatility x sqrt(horizon)), using the last 60 trading days of volatility and zero drift. The trend guess adds the last 60 days' average daily move.",
   "confidence": 0.8,
-  "drift_per_day": 0.0016333942830095557,
+  "drift_per_day": 0.0015750048093150207,
   "bands": [
    {
     "horizon_days": 21,
     "confidence": 0.8,
-    "point": 25666.69921875,
-    "low": 24211.017811148966,
-    "high": 27209.903107932107,
+    "point": 25660.25,
+    "low": 24204.846220874184,
+    "high": 27203.1651865921,
     "label": "1M",
-    "trend_point": 26562.37342218827
+    "trend_point": 26523.157065273626
    },
    {
     "horizon_days": 63,
     "confidence": 0.8,
-    "point": 25666.69921875,
-    "low": 23197.995180896723,
-    "high": 28398.11990858068,
+    "point": 25660.25,
+    "low": 23192.019997186104,
+    "high": 28391.163432180114,
     "label": "3M",
-    "trend_point": 28448.57983150499
+    "trend_point": 28337.00095504982
    }
   ],
   "backtests": {
@@ -54,21 +54,21 @@
     "windows": 71,
     "horizon_days": 21,
     "target_coverage": 0.8,
-    "actual_coverage": 0.7746478873239436,
-    "flat_error": 0.029307838982681286,
-    "trend_error": 0.03664969454745863,
+    "actual_coverage": 0.8028169014084507,
+    "flat_error": 0.02964488277492753,
+    "trend_error": 0.036984083571259534,
     "trend_beats_flat": false,
-    "avg_band_width": 0.09039807142692205
+    "avg_band_width": 0.09047056179562342
    },
    "3M": {
     "windows": 63,
     "horizon_days": 63,
     "target_coverage": 0.8,
     "actual_coverage": 0.7619047619047619,
-    "flat_error": 0.04341383616036673,
-    "trend_error": 0.07532033499245272,
+    "flat_error": 0.043412193431594255,
+    "trend_error": 0.0735446236964291,
     "trend_beats_flat": false,
-    "avg_band_width": 0.15870133618131516
+    "avg_band_width": 0.15871826022303
    }
   }
  },
@@ -87,20 +87,14 @@
   },
   {
    "title": "How well did a 1-month band hold?",
-   "text": "In 71 past one-month windows for Nifty 50 (benchmark), the band contained the actual price 77% of the time. The target was 80%. The gap shows how well the past predicted the next move."
+   "text": "In 71 past one-month windows for Nifty 50 (benchmark), the band contained the actual price 80% of the time. The target was 80%. The gap shows how well the past predicted the next move."
   },
   {
    "title": "Did a simple trend beat 'no change'?",
-   "text": "Over those same windows, the flat guess (today's price) was closer on average. Flat error 2.9%, trend error 3.7%. A single result like this is weak evidence. Check it across more stocks and periods."
+   "text": "Over those same windows, the flat guess (today's price) was closer on average. Flat error 3.0%, trend error 3.7%. A single result like this is weak evidence. Check it across more stocks and periods."
   }
  ],
  "history": [
-  {
-   "d": "2024-12-16",
-   "c": 24668.25,
-   "s50": null,
-   "s200": null
-  },
   {
    "d": "2024-12-17",
    "c": 24336.0,
@@ -392,7 +386,7 @@
   {
    "d": "2025-02-21",
    "c": 22795.9004,
-   "s50": 23439.038,
+   "s50": null,
    "s200": null
   },
   {
@@ -1293,7 +1287,7 @@
    "d": "2025-10-03",
    "c": 24894.25,
    "s50": 24839.5551,
-   "s200": 24164.029
+   "s200": null
   },
   {
    "d": "2025-10-06",
@@ -3064,6 +3058,12 @@
    "c": 25666.6992,
    "s50": 24382.8779,
    "s200": 24011.4232
+  },
+  {
+   "d": "2026-12-17",
+   "c": 25660.25,
+   "s50": 24444.9679,
+   "s200": 24011.1595
   }
  ]
 }
