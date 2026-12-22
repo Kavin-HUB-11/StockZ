@@ -7,46 +7,46 @@
  "role": "benchmark",
  "currency": "INR",
  "benchmark": "NIFTY50",
- "updated_at": "2026-12-21T20:24:15+00:00",
- "last_date": "2026-12-18",
- "last_price": 25728.5508,
- "day_change": 0.0027,
+ "updated_at": "2026-12-22T04:04:59+00:00",
+ "last_date": "2026-12-22",
+ "last_price": 25458.0996,
+ "day_change": -0.0041,
  "metrics": {
-  "return_1w": -0.0074551147750423485,
-  "return_1m": 0.019843133429487958,
-  "return_3m": 0.10814861200643278,
-  "return_1y": -0.0042995786589786755,
-  "return_ytd": -0.01534844904324939,
-  "volatility_1y": 0.14719338609762825,
+  "return_1w": -0.017084546561610625,
+  "return_1m": -0.013274885281175708,
+  "return_3m": 0.09045074115999374,
+  "return_1y": -0.01700678835643099,
+  "return_ytd": -0.025698824706027024,
+  "volatility_1y": 0.14725455561414863,
   "max_drawdown": -0.1556010444341479,
-  "current_drawdown": -0.022788948962101374,
-  "recovery_gain_needed": 0.023320396282765277,
-  "sma50": 24504.0169140625,
-  "sma200": 24012.67896484375,
+  "current_drawdown": -0.033061112216434485,
+  "recovery_gain_needed": 0.034191521960832194,
+  "sma50": 24627.732890625,
+  "sma200": 24012.886962890625,
   "correlation_1y": null
  },
  "forecast": {
   "method": "Band = last close x exp(+/- z x daily volatility x sqrt(horizon)), using the last 60 trading days of volatility and zero drift. The trend guess adds the last 60 days' average daily move.",
   "confidence": 0.8,
-  "drift_per_day": 0.0015709053405325098,
+  "drift_per_day": 0.0013716648298097785,
   "bands": [
    {
     "horizon_days": 21,
     "confidence": 0.8,
-    "point": 25728.55078125,
-    "low": 24269.345312857375,
-    "high": 27275.4916447074,
+    "point": 25458.099609375,
+    "low": 24007.619622793703,
+    "high": 26996.213948071545,
     "label": "1M",
-    "trend_point": 26591.46534925192
+    "trend_point": 26202.082951197244
    },
    {
     "horizon_days": 63,
     "confidence": 0.8,
-    "point": 25728.55078125,
-    "low": 23253.870842150223,
-    "high": 28466.586479163157,
+    "point": 25458.099609375,
+    "low": 22998.458665190297,
+    "high": 28180.794424359603,
     "label": "3M",
-    "trend_point": 28405.089506147473
+    "trend_point": 27755.911163615197
    }
   ],
   "backtests": {
@@ -61,25 +61,25 @@
     "avg_band_width": 0.09007407464003603
    },
    "3M": {
-    "windows": 62,
+    "windows": 63,
     "horizon_days": 63,
     "target_coverage": 0.8,
-    "actual_coverage": 0.7580645161290323,
-    "flat_error": 0.043962658157030245,
-    "trend_error": 0.0743845311359947,
+    "actual_coverage": 0.746031746031746,
+    "flat_error": 0.044828191857527025,
+    "trend_error": 0.07515416434397663,
     "trend_beats_flat": false,
-    "avg_band_width": 0.15776008696823615
+    "avg_band_width": 0.1572342275233839
    }
   }
  },
  "lessons": [
   {
    "title": "How bumpy is it?",
-   "text": "Nifty 50 (benchmark) has moved about 15% a year (annualised volatility). A typical one-month swing is roughly 4.2% either way. Higher volatility means a wider range of likely outcomes."
+   "text": "Nifty 50 (benchmark) has moved about 15% a year (annualised volatility). A typical one-month swing is roughly 4.3% either way. Higher volatility means a wider range of likely outcomes."
   },
   {
    "title": "Losses and recoveries are not symmetric",
-   "text": "Nifty 50 (benchmark) is 2.3% below its peak, so it needs a gain of 2.3% to get back there. Falls and recoveries are not symmetric: a 20% fall needs a 25% gain, and a 50% fall needs a 100% gain."
+   "text": "Nifty 50 (benchmark) is 3.3% below its peak, so it needs a gain of 3.4% to get back there. Falls and recoveries are not symmetric: a 20% fall needs a 25% gain, and a 50% fall needs a 100% gain."
   },
   {
    "title": "Moving averages",
@@ -3046,6 +3046,18 @@
    "c": 25728.5508,
    "s50": 24504.0169,
    "s200": 24012.679
+  },
+  {
+   "d": "2026-12-21",
+   "c": 25562.5508,
+   "s50": 24563.2069,
+   "s200": 24013.0792
+  },
+  {
+   "d": "2026-12-22",
+   "c": 25458.0996,
+   "s50": 24627.7329,
+   "s200": 24012.887
   }
  ]
 }
