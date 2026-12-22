@@ -7,46 +7,46 @@
  "role": "benchmark",
  "currency": "INR",
  "benchmark": "NIFTY50",
- "updated_at": "2026-12-22T04:04:59+00:00",
+ "updated_at": "2026-12-22T18:11:03+00:00",
  "last_date": "2026-12-22",
- "last_price": 25458.0996,
- "day_change": -0.0041,
+ "last_price": 25465.1992,
+ "day_change": -0.0038,
  "metrics": {
-  "return_1w": -0.017084546561610625,
-  "return_1m": -0.013274885281175708,
-  "return_3m": 0.09045074115999374,
-  "return_1y": -0.01700678835643099,
-  "return_ytd": -0.025698824706027024,
-  "volatility_1y": 0.14725455561414863,
+  "return_1w": -0.01681043671542659,
+  "return_1m": -0.012999713018418624,
+  "return_3m": 0.09075483983286037,
+  "return_1y": -0.016732656825482972,
+  "return_ytd": -0.02542711716051782,
+  "volatility_1y": 0.14724716480858266,
   "max_drawdown": -0.1556010444341479,
-  "current_drawdown": -0.033061112216434485,
-  "recovery_gain_needed": 0.034191521960832194,
-  "sma50": 24627.732890625,
-  "sma200": 24012.886962890625,
+  "current_drawdown": -0.03279145782360493,
+  "recovery_gain_needed": 0.03390319294515143,
+  "sma50": 24627.8748828125,
+  "sma200": 24012.9224609375,
   "correlation_1y": null
  },
  "forecast": {
   "method": "Band = last close x exp(+/- z x daily volatility x sqrt(horizon)), using the last 60 trading days of volatility and zero drift. The trend guess adds the last 60 days' average daily move.",
   "confidence": 0.8,
-  "drift_per_day": 0.0013716648298097785,
+  "drift_per_day": 0.001376312086621745,
   "bands": [
    {
     "horizon_days": 21,
     "confidence": 0.8,
-    "point": 25458.099609375,
-    "low": 24007.619622793703,
-    "high": 26996.213948071545,
+    "point": 25465.19921875,
+    "low": 24014.670364295045,
+    "high": 27003.342599063057,
     "label": "1M",
-    "trend_point": 26202.082951197244
+    "trend_point": 26211.94800030722
    },
    {
     "horizon_days": 63,
     "confidence": 0.8,
-    "point": 25458.099609375,
-    "low": 22998.458665190297,
-    "high": 28180.794424359603,
+    "point": 25465.19921875,
+    "low": 23005.462430230917,
+    "high": 28187.930289046424,
     "label": "3M",
-    "trend_point": 27755.911163615197
+    "trend_point": 27771.781327184686
    }
   ],
   "backtests": {
@@ -3055,9 +3055,9 @@
   },
   {
    "d": "2026-12-22",
-   "c": 25458.0996,
-   "s50": 24627.7329,
-   "s200": 24012.887
+   "c": 25465.1992,
+   "s50": 24627.8749,
+   "s200": 24012.9225
   }
  ]
 }

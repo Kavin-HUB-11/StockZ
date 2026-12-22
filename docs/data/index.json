@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T04:04:59+00:00",
+ "updated_at": "2026-12-22T18:11:03+00:00",
  "items": [
   {
    "id": "AAPL",
@@ -9,11 +9,11 @@
    "type": "stock",
    "role": "holding",
    "currency": "USD",
-   "last_date": "2026-12-21",
-   "last_price": 342.01,
-   "day_change": 0.0126,
-   "return_1m": -0.020617914337022425,
-   "return_ytd": 0.26242007637162357,
+   "last_date": "2026-12-22",
+   "last_price": 341.31,
+   "day_change": -0.002,
+   "return_1m": -0.0036489958223629992,
+   "return_ytd": 0.2598362061963997,
    "stale": false
   },
   {
@@ -24,11 +24,11 @@
    "type": "stock",
    "role": "holding",
    "currency": "USD",
-   "last_date": "2026-12-21",
-   "last_price": 458.76,
-   "day_change": 0.0146,
-   "return_1m": -0.07934974713218657,
-   "return_ytd": -0.04354184753510448,
+   "last_date": "2026-12-22",
+   "last_price": 457.325,
+   "day_change": -0.0031,
+   "return_1m": -0.05612766743019404,
+   "return_ytd": -0.04653358014897757,
    "stale": false
   },
   {
@@ -39,11 +39,11 @@
    "type": "etf",
    "role": "benchmark",
    "currency": "USD",
-   "last_date": "2026-12-21",
-   "last_price": 731.48,
-   "day_change": 0.0056,
-   "return_1m": 0.025136991380926066,
-   "return_ytd": 0.08458011752258665,
+   "last_date": "2026-12-22",
+   "last_price": 726.25,
+   "day_change": -0.0071,
+   "return_1m": 0.056258704413153504,
+   "return_ytd": 0.07682542256706393,
    "stale": false
   },
   {
@@ -55,10 +55,10 @@
    "role": "holding",
    "currency": "INR",
    "last_date": "2026-12-22",
-   "last_price": 1227.0,
-   "day_change": -0.0069,
-   "return_1m": -0.10925589836660621,
-   "return_ytd": -0.21505789304760214,
+   "last_price": 1235.0,
+   "day_change": -0.0004,
+   "return_1m": -0.10344827586206895,
+   "return_ytd": -0.20994009609925723,
    "stale": false
   },
   {
@@ -70,10 +70,10 @@
    "role": "holding",
    "currency": "INR",
    "last_date": "2026-12-22",
-   "last_price": 2510.0,
-   "day_change": -0.0015,
-   "return_1m": 0.05630841325543279,
-   "return_ytd": -0.18335444127913514,
+   "last_price": 2533.0,
+   "day_change": 0.0077,
+   "return_1m": 0.06598773337689678,
+   "return_ytd": -0.17587123496416313,
    "stale": false
   },
   {
@@ -85,10 +85,10 @@
    "role": "benchmark",
    "currency": "INR",
    "last_date": "2026-12-22",
-   "last_price": 25458.0996,
-   "day_change": -0.0041,
-   "return_1m": -0.013274885281175708,
-   "return_ytd": -0.025698824706027024,
+   "last_price": 25465.1992,
+   "day_change": -0.0038,
+   "return_1m": -0.012999713018418624,
+   "return_ytd": -0.02542711716051782,
    "stale": false
   }
  ],
