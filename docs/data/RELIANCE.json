@@ -7,7 +7,7 @@
  "role": "holding",
  "currency": "INR",
  "benchmark": "NIFTY50",
- "updated_at": "2026-12-22T18:11:03+00:00",
+ "updated_at": "2026-12-23T03:32:40+00:00",
  "last_date": "2026-12-22",
  "last_price": 1235.0,
  "day_change": -0.0004,
@@ -23,7 +23,7 @@
   "recovery_gain_needed": 0.2833779771318321,
   "sma50": 1281.6439965820311,
   "sma200": 1308.6473461914063,
-  "correlation_1y": 0.5792412210835132
+  "correlation_1y": 0.5798332736748544
  },
  "forecast": {
   "method": "Band = last close x exp(+/- z x daily volatility x sqrt(horizon)), using the last 60 trading days of volatility and zero drift. The trend guess adds the last 60 days' average daily move.",

@@ -2014,5 +2014,33 @@
   "point_flat": 726.25,
   "point_trend": 689.4502284505891,
   "graded": false
+ },
+ {
+  "key": "NIFTY50|1M|2026-12-21",
+  "id": "NIFTY50",
+  "horizon": "1M",
+  "horizon_days": 21,
+  "made_on": "2026-12-21",
+  "target_date": "2027-01-19",
+  "last": 25562.55078125,
+  "low": 24108.26351242922,
+  "high": 27104.565291776253,
+  "point_flat": 25562.55078125,
+  "point_trend": 26393.805430371976,
+  "graded": false
+ },
+ {
+  "key": "NIFTY50|3M|2026-12-21",
+  "id": "NIFTY50",
+  "horizon": "3M",
+  "horizon_days": 63,
+  "made_on": "2026-12-21",
+  "target_date": "2027-03-18",
+  "last": 25562.55078125,
+  "low": 23096.37553393314,
+  "high": 28292.05827052589,
+  "point_flat": 25562.55078125,
+  "point_trend": 28138.287088665875,
+  "graded": false
  }
 ]
