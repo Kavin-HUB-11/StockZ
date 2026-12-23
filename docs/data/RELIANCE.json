@@ -7,46 +7,46 @@
  "role": "holding",
  "currency": "INR",
  "benchmark": "NIFTY50",
- "updated_at": "2026-12-23T03:32:40+00:00",
- "last_date": "2026-12-22",
+ "updated_at": "2026-12-23T18:07:44+00:00",
+ "last_date": "2026-12-23",
  "last_price": 1235.0,
- "day_change": -0.0004,
+ "day_change": 0.0,
  "metrics": {
-  "return_1w": -0.028324154209284025,
-  "return_1m": -0.10344827586206895,
-  "return_3m": 0.007012373952003381,
-  "return_1y": -0.202884614248239,
+  "return_1w": -0.0040322580645161255,
+  "return_1m": -0.08586232420429307,
+  "return_3m": -0.009940695984744008,
+  "return_1y": -0.20273090387036186,
   "return_ytd": -0.20994009609925723,
-  "volatility_1y": 0.24309364753101842,
+  "volatility_1y": 0.24309428701128577,
   "max_drawdown": -0.2693876328173659,
   "current_drawdown": -0.22080632688207857,
   "recovery_gain_needed": 0.2833779771318321,
-  "sma50": 1281.6439965820311,
-  "sma200": 1308.6473461914063,
-  "correlation_1y": 0.5798332736748544
+  "sma50": 1282.9379956054688,
+  "sma200": 1307.884921875,
+  "correlation_1y": 0.5794179967064496
  },
  "forecast": {
   "method": "Band = last close x exp(+/- z x daily volatility x sqrt(horizon)), using the last 60 trading days of volatility and zero drift. The trend guess adds the last 60 days' average daily move.",
   "confidence": 0.8,
-  "drift_per_day": -0.00017452166445492228,
+  "drift_per_day": 0.00021460173631687358,
   "bands": [
    {
     "horizon_days": 21,
     "confidence": 0.8,
     "point": 1235.0,
-    "low": 1100.9912847269309,
-    "high": 1385.3197760582527,
+    "low": 1102.531570219337,
+    "high": 1383.3844229028043,
     "label": "1M",
-    "trend_point": 1230.4820647040679
+    "trend_point": 1240.5782561766305
    },
    {
     "horizon_days": 63,
     "confidence": 0.8,
     "point": 1235.0,
-    "low": 1012.2014026747005,
-    "high": 1506.8394451634385,
+    "low": 1014.6553611526849,
+    "high": 1503.1951324509728,
     "label": "3M",
-    "trend_point": 1221.495716822184
+    "trend_point": 1251.8104700482118
    }
   ],
   "backtests": {
@@ -3068,6 +3068,12 @@
    "c": 1235.0,
    "s50": 1281.644,
    "s200": 1308.6473
+  },
+  {
+   "d": "2026-12-23",
+   "c": 1235.0,
+   "s50": 1282.938,
+   "s200": 1307.8849
   }
  ]
 }

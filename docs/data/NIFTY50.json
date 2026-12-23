@@ -7,46 +7,46 @@
  "role": "benchmark",
  "currency": "INR",
  "benchmark": "NIFTY50",
- "updated_at": "2026-12-23T03:32:40+00:00",
- "last_date": "2026-12-21",
- "last_price": 25562.5508,
- "day_change": -0.0065,
+ "updated_at": "2026-12-23T18:07:44+00:00",
+ "last_date": "2026-12-23",
+ "last_price": 25526.0,
+ "day_change": -0.0014,
  "metrics": {
-  "return_1w": -0.014227839452017776,
-  "return_1m": 0.0018910963076619325,
-  "return_3m": 0.09849128128832763,
-  "return_1y": -0.0075879035154127195,
-  "return_ytd": -0.021701397518603782,
-  "volatility_1y": 0.1473015424375253,
+  "return_1w": -0.014462970549894538,
+  "return_1m": -0.010643148358273846,
+  "return_3m": 0.09335912915509836,
+  "return_1y": -0.014385004952466973,
+  "return_ytd": -0.023100224205442332,
+  "volatility_1y": 0.14720551625833234,
   "max_drawdown": -0.1556010444341479,
-  "current_drawdown": -0.029093891508282677,
-  "recovery_gain_needed": 0.029965710642689602,
-  "sma50": 24563.2069140625,
-  "sma200": 24013.07921875,
+  "current_drawdown": -0.030482147989001396,
+  "recovery_gain_needed": 0.03144052265337316,
+  "sma50": 24629.0908984375,
+  "sma200": 24013.22646484375,
   "correlation_1y": null
  },
  "forecast": {
   "method": "Band = last close x exp(+/- z x daily volatility x sqrt(horizon)), using the last 60 trading days of volatility and zero drift. The trend guess adds the last 60 days' average daily move.",
   "confidence": 0.8,
-  "drift_per_day": 0.0015238533084185471,
+  "drift_per_day": 0.0014160580369009838,
   "bands": [
    {
     "horizon_days": 21,
     "confidence": 0.8,
-    "point": 25562.55078125,
-    "low": 24108.26351242922,
-    "high": 27104.565291776253,
+    "point": 25526.0,
+    "low": 24074.30974836743,
+    "high": 27065.22773905017,
     "label": "1M",
-    "trend_point": 26393.805430371976
+    "trend_point": 26296.47130673479
    },
    {
     "horizon_days": 63,
     "confidence": 0.8,
-    "point": 25562.55078125,
-    "low": 23096.37553393314,
-    "high": 28292.05827052589,
+    "point": 25526.0,
+    "low": 23064.209908604695,
+    "high": 28250.552634665044,
     "label": "3M",
-    "trend_point": 28138.287088665875
+    "trend_point": 27907.883088282102
    }
   ],
   "backtests": {
@@ -58,28 +58,28 @@
     "flat_error": 0.029250588622397735,
     "trend_error": 0.0364109331103768,
     "trend_beats_flat": false,
-    "avg_band_width": 0.09007407464003613
+    "avg_band_width": 0.09007407464003603
    },
    "3M": {
-    "windows": 62,
+    "windows": 63,
     "horizon_days": 63,
     "target_coverage": 0.8,
-    "actual_coverage": 0.7580645161290323,
-    "flat_error": 0.043962658157030245,
-    "trend_error": 0.07438453113599477,
+    "actual_coverage": 0.746031746031746,
+    "flat_error": 0.044828191857527025,
+    "trend_error": 0.07515416434397663,
     "trend_beats_flat": false,
-    "avg_band_width": 0.15776008696823637
+    "avg_band_width": 0.1572342275233839
    }
   }
  },
  "lessons": [
   {
    "title": "How bumpy is it?",
-   "text": "Nifty 50 (benchmark) has moved about 15% a year (annualised volatility). A typical one-month swing is roughly 4.3% either way. Higher volatility means a wider range of likely outcomes."
+   "text": "Nifty 50 (benchmark) has moved about 15% a year (annualised volatility). A typical one-month swing is roughly 4.2% either way. Higher volatility means a wider range of likely outcomes."
   },
   {
    "title": "Losses and recoveries are not symmetric",
-   "text": "Nifty 50 (benchmark) is 2.9% below its peak, so it needs a gain of 3.0% to get back there. Falls and recoveries are not symmetric: a 20% fall needs a 25% gain, and a 50% fall needs a 100% gain."
+   "text": "Nifty 50 (benchmark) is 3.0% below its peak, so it needs a gain of 3.1% to get back there. Falls and recoveries are not symmetric: a 20% fall needs a 25% gain, and a 50% fall needs a 100% gain."
   },
   {
    "title": "Moving averages",
@@ -3052,6 +3052,12 @@
    "c": 25562.5508,
    "s50": 24563.2069,
    "s200": 24013.0792
+  },
+  {
+   "d": "2026-12-23",
+   "c": 25526.0,
+   "s50": 24629.0909,
+   "s200": 24013.2265
   }
  ]
 }
