@@ -7,46 +7,46 @@
  "role": "benchmark",
  "currency": "INR",
  "benchmark": "NIFTY50",
- "updated_at": "2026-12-23T18:07:44+00:00",
+ "updated_at": "2026-12-24T03:37:30+00:00",
  "last_date": "2026-12-23",
  "last_price": 25526.0,
- "day_change": -0.0014,
+ "day_change": 0.0024,
  "metrics": {
-  "return_1w": -0.014462970549894538,
-  "return_1m": -0.010643148358273846,
-  "return_3m": 0.09335912915509836,
-  "return_1y": -0.014385004952466973,
+  "return_1w": -0.00548178079116679,
+  "return_1m": 0.006956688027548452,
+  "return_3m": 0.09018843818906741,
+  "return_1y": -0.020000392920296095,
   "return_ytd": -0.023100224205442332,
-  "volatility_1y": 0.14720551625833234,
+  "volatility_1y": 0.1471535586775226,
   "max_drawdown": -0.1556010444341479,
   "current_drawdown": -0.030482147989001396,
   "recovery_gain_needed": 0.03144052265337316,
-  "sma50": 24629.0908984375,
-  "sma200": 24013.22646484375,
+  "sma50": 24687.9858984375,
+  "sma200": 24014.659208984376,
   "correlation_1y": null
  },
  "forecast": {
   "method": "Band = last close x exp(+/- z x daily volatility x sqrt(horizon)), using the last 60 trading days of volatility and zero drift. The trend guess adds the last 60 days' average daily move.",
   "confidence": 0.8,
-  "drift_per_day": 0.0014160580369009838,
+  "drift_per_day": 0.001691060329587272,
   "bands": [
    {
     "horizon_days": 21,
     "confidence": 0.8,
     "point": 25526.0,
-    "low": 24074.30974836743,
-    "high": 27065.22773905017,
+    "low": 24111.521637849804,
+    "high": 27023.457324118746,
     "label": "1M",
-    "trend_point": 26296.47130673479
+    "trend_point": 26448.774049157626
    },
    {
     "horizon_days": 63,
     "confidence": 0.8,
     "point": 25526.0,
-    "low": 23064.209908604695,
-    "high": 28250.552634665044,
+    "low": 23125.993435279466,
+    "high": 28175.078308462995,
     "label": "3M",
-    "trend_point": 27907.883088282102
+    "trend_point": 28395.60391114287
    }
   ],
   "backtests": {
@@ -58,7 +58,7 @@
     "flat_error": 0.029250588622397735,
     "trend_error": 0.0364109331103768,
     "trend_beats_flat": false,
-    "avg_band_width": 0.09007407464003603
+    "avg_band_width": 0.09007407464003613
    },
    "3M": {
     "windows": 63,
@@ -66,9 +66,9 @@
     "target_coverage": 0.8,
     "actual_coverage": 0.746031746031746,
     "flat_error": 0.044828191857527025,
-    "trend_error": 0.07515416434397663,
+    "trend_error": 0.07515416434397669,
     "trend_beats_flat": false,
-    "avg_band_width": 0.1572342275233839
+    "avg_band_width": 0.1572342275233841
    }
   }
  },
@@ -3054,10 +3054,16 @@
    "s200": 24013.0792
   },
   {
+   "d": "2026-12-22",
+   "c": 25465.1992,
+   "s50": 24627.8749,
+   "s200": 24012.9225
+  },
+  {
    "d": "2026-12-23",
    "c": 25526.0,
-   "s50": 24629.0909,
-   "s200": 24013.2265
+   "s50": 24687.9859,
+   "s200": 24014.6592
   }
  ]
 }
