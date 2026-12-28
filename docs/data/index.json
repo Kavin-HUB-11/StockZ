@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-26T03:16:50+00:00",
+ "updated_at": "2026-12-28T21:39:51+00:00",
  "items": [
   {
    "id": "AAPL",
@@ -9,11 +9,11 @@
    "type": "stock",
    "role": "holding",
    "currency": "USD",
-   "last_date": "2026-12-24",
-   "last_price": 345.67,
-   "day_change": 0.0095,
-   "return_1m": -0.023724104619775255,
-   "return_ytd": 0.275929947799914,
+   "last_date": "2026-12-28",
+   "last_price": 343.76,
+   "day_change": -0.0055,
+   "return_1m": -0.03324140067775838,
+   "return_ytd": 0.26887963916384794,
    "stale": false
   },
   {
@@ -24,11 +24,11 @@
    "type": "stock",
    "role": "holding",
    "currency": "USD",
-   "last_date": "2026-12-24",
-   "last_price": 466.63,
-   "day_change": 0.014,
-   "return_1m": -0.059460221534006985,
-   "return_ytd": -0.027133876418488412,
+   "last_date": "2026-12-28",
+   "last_price": 463.73,
+   "day_change": -0.0062,
+   "return_1m": -0.05347699075608825,
+   "return_ytd": -0.03317994522362233,
    "stale": false
   },
   {
@@ -39,11 +39,11 @@
    "type": "etf",
    "role": "benchmark",
    "currency": "USD",
-   "last_date": "2026-12-24",
-   "last_price": 740.23,
-   "day_change": 0.0079,
-   "return_1m": 0.03319974694634342,
-   "return_ytd": 0.09755391896858279,
+   "last_date": "2026-12-28",
+   "last_price": 738.58,
+   "day_change": -0.0022,
+   "return_1m": 0.0338886186167866,
+   "return_ytd": 0.09510738588965273,
    "stale": false
   },
   {
@@ -73,7 +73,7 @@
    "last_price": 2474.8999,
    "day_change": -0.01,
    "return_1m": -0.016843501236220693,
-   "return_ytd": -0.19477456056382036,
+   "return_ytd": -0.1947744966024998,
    "stale": false
   },
   {

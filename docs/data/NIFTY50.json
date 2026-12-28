@@ -7,7 +7,7 @@
  "role": "benchmark",
  "currency": "INR",
  "benchmark": "NIFTY50",
- "updated_at": "2026-12-26T03:16:50+00:00",
+ "updated_at": "2026-12-28T21:39:51+00:00",
  "last_date": "2026-12-24",
  "last_price": 25280.4004,
  "day_change": -0.0096,
@@ -54,21 +54,21 @@
     "windows": 71,
     "horizon_days": 21,
     "target_coverage": 0.8,
-    "actual_coverage": 0.8028169014084507,
-    "flat_error": 0.02980456247093409,
-    "trend_error": 0.03662494024555505,
+    "actual_coverage": 0.7605633802816901,
+    "flat_error": 0.030458457979024474,
+    "trend_error": 0.037789029199204564,
     "trend_beats_flat": false,
-    "avg_band_width": 0.09014960830380153
+    "avg_band_width": 0.08976628887900547
    },
    "3M": {
-    "windows": 63,
+    "windows": 62,
     "horizon_days": 63,
     "target_coverage": 0.8,
-    "actual_coverage": 0.746031746031746,
-    "flat_error": 0.044746489795195875,
-    "trend_error": 0.07338320791631829,
+    "actual_coverage": 0.8064516129032258,
+    "flat_error": 0.04527523769689976,
+    "trend_error": 0.07408300828137529,
     "trend_beats_flat": false,
-    "avg_band_width": 0.15722317931945246
+    "avg_band_width": 0.15623695363808499
    }
   }
  },
@@ -87,32 +87,14 @@
   },
   {
    "title": "How well did a 1-month band hold?",
-   "text": "In 71 past one-month windows for Nifty 50 (benchmark), the band contained the actual price 80% of the time. The target was 80%. The gap shows how well the past predicted the next move."
+   "text": "In 71 past one-month windows for Nifty 50 (benchmark), the band contained the actual price 76% of the time. The target was 80%. The gap shows how well the past predicted the next move."
   },
   {
    "title": "Did a simple trend beat 'no change'?",
-   "text": "Over those same windows, the flat guess (today's price) was closer on average. Flat error 3.0%, trend error 3.7%. A single result like this is weak evidence. Check it across more stocks and periods."
+   "text": "Over those same windows, the flat guess (today's price) was closer on average. Flat error 3.0%, trend error 3.8%. A single result like this is weak evidence. Check it across more stocks and periods."
   }
  ],
  "history": [
-  {
-   "d": "2024-12-24",
-   "c": 23727.6504,
-   "s50": null,
-   "s200": null
-  },
-  {
-   "d": "2024-12-26",
-   "c": 23750.1992,
-   "s50": null,
-   "s200": null
-  },
-  {
-   "d": "2024-12-27",
-   "c": 23813.4004,
-   "s50": null,
-   "s200": null
-  },
   {
    "d": "2024-12-30",
    "c": 23644.9004,
@@ -392,19 +374,19 @@
   {
    "d": "2025-03-04",
    "c": 22082.6504,
-   "s50": 23228.5751,
+   "s50": null,
    "s200": null
   },
   {
    "d": "2025-03-05",
    "c": 22337.3008,
-   "s50": 23200.7681,
+   "s50": null,
    "s200": null
   },
   {
    "d": "2025-03-06",
    "c": 22544.6992,
-   "s50": 23176.6581,
+   "s50": null,
    "s200": null
   },
   {
@@ -1293,19 +1275,19 @@
    "d": "2025-10-13",
    "c": 25227.3496,
    "s50": 24868.5661,
-   "s200": 24196.1833
+   "s200": null
   },
   {
    "d": "2025-10-14",
    "c": 25145.5,
    "s50": 24876.1091,
-   "s200": 24203.2725
+   "s200": null
   },
   {
    "d": "2025-10-15",
    "c": 25323.5508,
    "s50": 24891.2731,
-   "s200": 24211.1393
+   "s200": null
   },
   {
    "d": "2025-10-16",
