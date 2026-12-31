@@ -7,46 +7,46 @@
  "role": "benchmark",
  "currency": "INR",
  "benchmark": "NIFTY50",
- "updated_at": "2026-12-31T03:49:22+00:00",
- "last_date": "2026-12-31",
- "last_price": 25065.0508,
- "day_change": -0.0005,
+ "updated_at": "2026-12-31T18:57:05+00:00",
+ "last_date": "2026-12-30",
+ "last_price": 25078.6504,
+ "day_change": -0.0078,
  "metrics": {
-  "return_1w": -0.018058027844158886,
-  "return_1m": -0.03198513970822514,
-  "return_3m": 0.10029744103993599,
-  "return_1y": -0.034712150926411334,
-  "return_ytd": -0.040741107557693,
-  "volatility_1y": 0.14753630984115768,
+  "return_1w": -0.015179493582770931,
+  "return_1m": -0.0409895913700431,
+  "return_3m": 0.08375576978133581,
+  "return_1y": -0.028544825437550436,
+  "return_ytd": -0.040220639981522366,
+  "volatility_1y": 0.1476562908860208,
   "max_drawdown": -0.1556010444341479,
-  "current_drawdown": -0.04798972835602511,
-  "recovery_gain_needed": 0.05040883463699841,
-  "sma50": 24932.74796875,
-  "sma200": 24032.15421875,
+  "current_drawdown": -0.04747319368277281,
+  "recovery_gain_needed": 0.049839220658072,
+  "sma50": 24894.3699609375,
+  "sma200": 24026.96921875,
   "correlation_1y": null
  },
  "forecast": {
   "method": "Band = last close x exp(+/- z x daily volatility x sqrt(horizon)), using the last 60 trading days of volatility and zero drift. The trend guess adds the last 60 days' average daily move.",
   "confidence": 0.8,
-  "drift_per_day": 0.0018572353627126503,
+  "drift_per_day": 0.0017193762048131945,
   "bands": [
    {
     "horizon_days": 21,
     "confidence": 0.8,
-    "point": 25065.05078125,
-    "low": 23700.86587543547,
-    "high": 26507.75604438114,
+    "point": 25078.650390625,
+    "low": 23700.54508491724,
+    "high": 26536.887787253676,
     "label": "1M",
-    "trend_point": 26061.9506018743
+    "trend_point": 26000.70888459275
    },
    {
     "horizon_days": 63,
     "confidence": 0.8,
-    "point": 25065.05078125,
-    "low": 22749.516678437543,
-    "high": 27616.26893208311,
+    "point": 25078.650390625,
+    "low": 22739.951917343933,
+    "high": 27657.87314332442,
     "label": "3M",
-    "trend_point": 28176.27479603295
+    "trend_point": 27947.7753647663
    }
   ],
   "backtests": {
@@ -79,7 +79,7 @@
   },
   {
    "title": "Losses and recoveries are not symmetric",
-   "text": "Nifty 50 (benchmark) is 4.8% below its peak, so it needs a gain of 5.0% to get back there. Falls and recoveries are not symmetric: a 20% fall needs a 25% gain, and a 50% fall needs a 100% gain."
+   "text": "Nifty 50 (benchmark) is 4.7% below its peak, so it needs a gain of 5.0% to get back there. Falls and recoveries are not symmetric: a 20% fall needs a 25% gain, and a 50% fall needs a 100% gain."
   },
   {
    "title": "Moving averages",
@@ -3058,12 +3058,6 @@
    "c": 25078.6504,
    "s50": 24894.37,
    "s200": 24026.9692
-  },
-  {
-   "d": "2026-12-31",
-   "c": 25065.0508,
-   "s50": 24932.748,
-   "s200": 24032.1542
   }
  ]
 }
