@@ -7,46 +7,46 @@
  "role": "holding",
  "currency": "INR",
  "benchmark": "NIFTY50",
- "updated_at": "2026-12-31T18:57:05+00:00",
- "last_date": "2026-12-30",
- "last_price": 1220.7,
- "day_change": -0.0002,
+ "updated_at": "2027-01-01T03:57:09+00:00",
+ "last_date": "2027-01-01",
+ "last_price": 1223.9,
+ "day_change": -0.0058,
  "metrics": {
-  "return_1w": -0.011578986905364408,
-  "return_1m": -0.11760884080589695,
-  "return_3m": -0.004323041458503263,
-  "return_1y": -0.2164436620352882,
-  "return_ytd": -0.2190881893809774,
-  "volatility_1y": 0.24266829837647036,
+  "return_1w": -0.003987649918093306,
+  "return_1m": -0.09280257463313535,
+  "return_3m": 0.03544841320986669,
+  "return_1y": -0.21719048825515075,
+  "return_ytd": -0.005767648729437469,
+  "volatility_1y": 0.24277223466717895,
   "max_drawdown": -0.2693876328173659,
-  "current_drawdown": -0.22982860021985374,
-  "recovery_gain_needed": 0.29841227587191743,
-  "sma50": 1286.6519970703125,
-  "sma200": 1305.0299206542968,
-  "correlation_1y": 0.5774651287127263
+  "current_drawdown": -0.2278095906459051,
+  "recovery_gain_needed": 0.295017378986173,
+  "sma50": 1287.4859985351563,
+  "sma200": 1303.2056079101562,
+  "correlation_1y": 0.5770832642616878
  },
  "forecast": {
   "method": "Band = last close x exp(+/- z x daily volatility x sqrt(horizon)), using the last 60 trading days of volatility and zero drift. The trend guess adds the last 60 days' average daily move.",
   "confidence": 0.8,
-  "drift_per_day": 0.00046658848443303924,
+  "drift_per_day": 0.0005186494822342939,
   "bands": [
    {
     "horizon_days": 21,
     "confidence": 0.8,
-    "point": 1220.699951171875,
-    "low": 1091.7320928044492,
-    "high": 1364.90296530829,
+    "point": 1223.9000244140625,
+    "low": 1095.8046400464486,
+    "high": 1366.9692708156892,
     "label": "1M",
-    "trend_point": 1232.7195967467167
+    "trend_point": 1237.303160368952
    },
    {
     "horizon_days": 63,
     "confidence": 0.8,
-    "point": 1220.699951171875,
-    "low": 1006.043702914244,
-    "high": 1481.1566997284174,
+    "point": 1223.9000244140625,
+    "low": 1010.6140225940486,
+    "high": 1482.1991742365162,
     "label": "3M",
-    "trend_point": 1257.1151082632173
+    "trend_point": 1264.5513797106023
    }
   ],
   "backtests": {
@@ -54,21 +54,21 @@
     "windows": 71,
     "horizon_days": 21,
     "target_coverage": 0.8,
-    "actual_coverage": 0.7605633802816901,
-    "flat_error": 0.0460638135392251,
-    "trend_error": 0.05823423670325304,
+    "actual_coverage": 0.8028169014084507,
+    "flat_error": 0.046357596292616356,
+    "trend_error": 0.056645369788600415,
     "trend_beats_flat": false,
-    "avg_band_width": 0.15079233126464778
+    "avg_band_width": 0.15180685103254143
    },
    "3M": {
     "windows": 63,
     "horizon_days": 63,
     "target_coverage": 0.8,
-    "actual_coverage": 0.8412698412698413,
-    "flat_error": 0.06442735803479746,
-    "trend_error": 0.10704166241419301,
+    "actual_coverage": 0.8571428571428571,
+    "flat_error": 0.06422001873099578,
+    "trend_error": 0.10476342575353438,
     "trend_beats_flat": false,
-    "avg_band_width": 0.2552286019642559
+    "avg_band_width": 0.255246893300892
    }
   }
  },
@@ -79,7 +79,7 @@
   },
   {
    "title": "Losses and recoveries are not symmetric",
-   "text": "Reliance Industries is 23.0% below its peak, so it needs a gain of 29.8% to get back there. Falls and recoveries are not symmetric: a 20% fall needs a 25% gain, and a 50% fall needs a 100% gain."
+   "text": "Reliance Industries is 22.8% below its peak, so it needs a gain of 29.5% to get back there. Falls and recoveries are not symmetric: a 20% fall needs a 25% gain, and a 50% fall needs a 100% gain."
   },
   {
    "title": "Moving averages",
@@ -91,20 +91,14 @@
   },
   {
    "title": "How well did a 1-month band hold?",
-   "text": "In 71 past one-month windows for Reliance Industries, the band contained the actual price 76% of the time. The target was 80%. The gap shows how well the past predicted the next move."
+   "text": "In 71 past one-month windows for Reliance Industries, the band contained the actual price 80% of the time. The target was 80%. The gap shows how well the past predicted the next move."
   },
   {
    "title": "Did a simple trend beat 'no change'?",
-   "text": "Over those same windows, the flat guess (today's price) was closer on average. Flat error 4.6%, trend error 5.8%. A single result like this is weak evidence. Check it across more stocks and periods."
+   "text": "Over those same windows, the flat guess (today's price) was closer on average. Flat error 4.6%, trend error 5.7%. A single result like this is weak evidence. Check it across more stocks and periods."
   }
  ],
  "history": [
-  {
-   "d": "2024-12-31",
-   "c": 1205.0432,
-   "s50": null,
-   "s200": null
-  },
   {
    "d": "2025-01-01",
    "c": 1210.7936,
@@ -396,7 +390,7 @@
   {
    "d": "2025-03-10",
    "c": 1227.7969,
-   "s50": 1228.701,
+   "s50": null,
    "s200": null
   },
   {
@@ -1297,7 +1291,7 @@
    "d": "2025-10-17",
    "c": 1410.2795,
    "s50": 1377.9646,
-   "s200": 1339.9333
+   "s200": null
   },
   {
    "d": "2025-10-20",
@@ -3068,6 +3062,18 @@
    "c": 1220.7,
    "s50": 1286.652,
    "s200": 1305.0299
+  },
+  {
+   "d": "2026-12-31",
+   "c": 1231.0,
+   "s50": 1287.048,
+   "s200": 1304.0977
+  },
+  {
+   "d": "2027-01-01",
+   "c": 1223.9,
+   "s50": 1287.486,
+   "s200": 1303.2056
   }
  ]
 }

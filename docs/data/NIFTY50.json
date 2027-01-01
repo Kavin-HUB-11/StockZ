@@ -7,46 +7,46 @@
  "role": "benchmark",
  "currency": "INR",
  "benchmark": "NIFTY50",
- "updated_at": "2026-12-31T18:57:05+00:00",
- "last_date": "2026-12-30",
- "last_price": 25078.6504,
- "day_change": -0.0078,
+ "updated_at": "2027-01-01T03:57:09+00:00",
+ "last_date": "2027-01-01",
+ "last_price": 25193.8008,
+ "day_change": -0.0046,
  "metrics": {
-  "return_1w": -0.015179493582770931,
-  "return_1m": -0.0409895913700431,
-  "return_3m": 0.08375576978133581,
-  "return_1y": -0.028544825437550436,
-  "return_ytd": -0.040220639981522366,
-  "volatility_1y": 0.1476562908860208,
+  "return_1w": -0.003425563204573101,
+  "return_1m": -0.018550807119205315,
+  "return_3m": 0.10906761023890743,
+  "return_1y": -0.03739051805601812,
+  "return_ytd": -0.004587122334863247,
+  "volatility_1y": 0.1476786081676151,
   "max_drawdown": -0.1556010444341479,
-  "current_drawdown": -0.04747319368277281,
-  "recovery_gain_needed": 0.049839220658072,
-  "sma50": 24894.3699609375,
-  "sma200": 24026.96921875,
+  "current_drawdown": -0.04309959972457422,
+  "recovery_gain_needed": 0.045040841985402924,
+  "sma50": 24983.7419921875,
+  "sma200": 24038.03947265625,
   "correlation_1y": null
  },
  "forecast": {
   "method": "Band = last close x exp(+/- z x daily volatility x sqrt(horizon)), using the last 60 trading days of volatility and zero drift. The trend guess adds the last 60 days' average daily move.",
   "confidence": 0.8,
-  "drift_per_day": 0.0017193762048131945,
+  "drift_per_day": 0.001843465685868632,
   "bands": [
    {
     "horizon_days": 21,
     "confidence": 0.8,
-    "point": 25078.650390625,
-    "low": 23700.54508491724,
-    "high": 26536.887787253676,
+    "point": 25193.80078125,
+    "low": 23813.588745868485,
+    "high": 26654.008540205203,
     "label": "1M",
-    "trend_point": 26000.70888459275
+    "trend_point": 26188.24753890789
    },
    {
     "horizon_days": 63,
     "confidence": 0.8,
-    "point": 25078.650390625,
-    "low": 22739.951917343933,
-    "high": 27657.87314332442,
+    "point": 25193.80078125,
+    "low": 22851.37903023888,
+    "high": 27776.336691338744,
     "label": "3M",
-    "trend_point": 27947.7753647663
+    "trend_point": 28296.448489968367
    }
   ],
   "backtests": {
@@ -54,21 +54,21 @@
     "windows": 71,
     "horizon_days": 21,
     "target_coverage": 0.8,
-    "actual_coverage": 0.7746478873239436,
-    "flat_error": 0.029341284896468714,
-    "trend_error": 0.03680549346961601,
+    "actual_coverage": 0.8028169014084507,
+    "flat_error": 0.02990332748745179,
+    "trend_error": 0.0370228681555044,
     "trend_beats_flat": false,
-    "avg_band_width": 0.08986562037286193
+    "avg_band_width": 0.08993536457098661
    },
    "3M": {
     "windows": 63,
     "horizon_days": 63,
     "target_coverage": 0.8,
     "actual_coverage": 0.7301587301587301,
-    "flat_error": 0.04610408033265197,
-    "trend_error": 0.07609969255791682,
+    "flat_error": 0.0457444388173216,
+    "trend_error": 0.07436865084552596,
     "trend_beats_flat": false,
-    "avg_band_width": 0.1558209748441632
+    "avg_band_width": 0.15578951524867207
    }
   }
  },
@@ -79,7 +79,7 @@
   },
   {
    "title": "Losses and recoveries are not symmetric",
-   "text": "Nifty 50 (benchmark) is 4.7% below its peak, so it needs a gain of 5.0% to get back there. Falls and recoveries are not symmetric: a 20% fall needs a 25% gain, and a 50% fall needs a 100% gain."
+   "text": "Nifty 50 (benchmark) is 4.3% below its peak, so it needs a gain of 4.5% to get back there. Falls and recoveries are not symmetric: a 20% fall needs a 25% gain, and a 50% fall needs a 100% gain."
   },
   {
    "title": "Moving averages",
@@ -87,20 +87,14 @@
   },
   {
    "title": "How well did a 1-month band hold?",
-   "text": "In 71 past one-month windows for Nifty 50 (benchmark), the band contained the actual price 77% of the time. The target was 80%. The gap shows how well the past predicted the next move."
+   "text": "In 71 past one-month windows for Nifty 50 (benchmark), the band contained the actual price 80% of the time. The target was 80%. The gap shows how well the past predicted the next move."
   },
   {
    "title": "Did a simple trend beat 'no change'?",
-   "text": "Over those same windows, the flat guess (today's price) was closer on average. Flat error 2.9%, trend error 3.7%. A single result like this is weak evidence. Check it across more stocks and periods."
+   "text": "Over those same windows, the flat guess (today's price) was closer on average. Flat error 3.0%, trend error 3.7%. A single result like this is weak evidence. Check it across more stocks and periods."
   }
  ],
  "history": [
-  {
-   "d": "2024-12-31",
-   "c": 23644.8008,
-   "s50": null,
-   "s200": null
-  },
   {
    "d": "2025-01-01",
    "c": 23742.9004,
@@ -392,7 +386,7 @@
   {
    "d": "2025-03-10",
    "c": 22460.3008,
-   "s50": 23127.7481,
+   "s50": null,
    "s200": null
   },
   {
@@ -1293,7 +1287,7 @@
    "d": "2025-10-17",
    "c": 25709.8496,
    "s50": 24929.7301,
-   "s200": 24230.3235
+   "s200": null
   },
   {
    "d": "2025-10-20",
@@ -3058,6 +3052,18 @@
    "c": 25078.6504,
    "s50": 24894.37,
    "s200": 24026.9692
+  },
+  {
+   "d": "2026-12-31",
+   "c": 25309.9004,
+   "s50": 24937.645,
+   "s200": 24033.3785
+  },
+  {
+   "d": "2027-01-01",
+   "c": 25193.8008,
+   "s50": 24983.742,
+   "s200": 24038.0395
   }
  ]
 }
